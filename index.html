@@ -957,10 +957,16 @@
             <i class="fas fa-database mr-2"></i>Gestion des Données
         </h2>
         <div class="card p-6">
-            <p class="text-gray-700 mb-4">Sauvegardez ou restaurez les données du site. Compatible Netlify via localStorage.</p>
+            <p class="text-gray-700 mb-4">⚠️ En mode Admin, tes modifs sont d'abord visibles pour toi seul (aperçu). Pour les publier pour tout le monde, en 2 clics :<br><b>1)</b> Clique sur <b>Publier sur GitHub</b> → ça ouvre la page d'édition de ton data.json sur GitHub.<br><b>2)</b> Sur GitHub, sélectionne tout le texte (<b>Ctrl + A</b>), colle ton nouveau JSON (<b>Ctrl + V</b>) après avoir cliqué sur <b>Copier le JSON</b> ici, puis <b>Commit changes</b>.<br>Le site se met à jour tout seul pour tout le monde, sans passer par ton PC en local.</p>
             <div class="flex flex-wrap gap-3">
                 <button class="btn-primary" onclick="exportData()">
                     <i class="fas fa-download mr-2"></i>Exporter JSON
+                </button>
+                <button class="btn-primary" onclick="publishOnGitHub()" style="background:linear-gradient(135deg,#111 0%,#333 100%)">
+                    <i class="fab fa-github mr-2"></i>Publier sur GitHub
+                </button>
+                <button class="btn-secondary" onclick="copyDataJson()">
+                    <i class="fas fa-copy mr-2"></i>Copier le JSON
                 </button>
                 <button class="btn-secondary" onclick="document.getElementById('importFile').click()">
                     <i class="fas fa-upload mr-2"></i>Importer JSON
@@ -1150,7 +1156,16 @@
     // ============================================
     const PASSWORD = "USR1966"; // Mot de passe admin - Modifiez cette valeur pour changer le mot de passe
     const CLUB_NAME = "US Raimbeaucourt 1966";
-    const DATA_URL = "data.json"; // <-- FICHIER AUTO : c'est ce fichier que tu modifies sur GitHub
+    const // --- MISE A JOUR AUTO via data.json (sans passer par ton PC) ---
+    // On essaie plusieurs adresses, dans l'ordre. Si la 1ere echoue, on passe a la suivante.
+    // Ca evite le bug : "fetch echoue en silence -> vieilles donnees du 21/11 affichees".
+    const DATA_URLS = [
+        "data.json", // meme dossier que index.html sur GitHub Pages (le cas normal)
+        "./data.json",
+        "https://raw.githubusercontent.com/USR11-2/USR-U11/main/data.json", // secours direct GitHub
+        "https://cdn.jsdelivr.net/gh/USR11-2/USR-U11@main/data.json" // secours CDN
+    ];
+    const DATA_URL = DATA_URLS[0];
     
     // ============================================
     // GESTION ADMIN MODE
@@ -1247,26 +1262,60 @@
             renderAll();
             updateLastUpdate();
         });
+        // Si la page reste ouverte, on re-verifie data.json toutes les 60s
+        setInterval(() => {
+            loadData().then(() => { recalculateStandings(); renderAll(); updateLastUpdate(); });
+        }, 60000);
     }
+    // Bouton manuel dispo dans la console / a brancher si tu veux : refreshData()
+    function refreshData() { return loadData().then(() => { recalculateStandings(); renderAll(); updateLastUpdate(); showToast('Données actualisées depuis data.json', 'success'); }); }
     
-    function loadData() {
-        // Mode AUTO : on ne lit plus le localStorage, on lit data.json sur GitHub
-        // Comme ça, quand tu modifies data.json sur GitHub, TOUT LE MONDE voit la mise à jour sans re-uploader index.html
-        return fetch(DATA_URL + '?v=' + Date.now())
-            .then(r => r.json())
-            .then(json => { data = json; })
-            .catch(() => { data = JSON.parse(JSON.stringify(defaultData)); });
+    async function loadData() {
+        // Mode AUTO : on lit data.json sur GitHub, JAMAIS le localStorage.
+        // Quand tu modifies data.json directement sur github.com, tout le monde voit la MAJ
+        // sans re-uploader index.html et sans passer par ton PC.
+        for (const base of DATA_URLS) {
+            try {
+                const res = await fetch(base + '?v=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) { console.warn('data.json echoue sur', base, res.status); continue; }
+                const json = await res.json();
+                if (!json || !Array.isArray(json.teams)) { console.warn('data.json invalide sur', base); continue; }
+                data = json;
+                data._source = base; // pour l'affichage, debug uniquement
+                console.log('✅ Données chargées depuis', base, 'lastUpdate =', data.lastUpdate);
+                return data;
+            } catch (e) { console.warn('data.json echoue sur', base, e); }
+        }
+        // Si VRAIMENT aucune adresse ne marche, on affiche les donnees de secours
+        // MAIS on le dit clairement, on ne fait plus semblant que tout va bien.
+        data = JSON.parse(JSON.stringify(defaultData));
+        data._source = 'SECOURS (data.json introuvable)';
+        console.error('❌ data.json introuvable sur toutes les adresses. Verifie que data.json est a la racine du repo, a cote de index.html, sur la branche main.');
+        return data;
     }
     function saveData() {
-        // En mode AUTO, la sauvegarde ne se fait PLUS dans le navigateur du visiteur.
-        // En Admin, quand tu cliques sur "Exporter les données", ça télécharge le nouveau data.json à mettre sur GitHub.
-        // On met juste à jour la date affichée.
+        // IMPORTANT : en mode AUTO, une modif Admin ne s'enregistre PLUS seulement dans ton navigateur.
+        // Elle est visible tout de suite POUR TOI (aperçu), mais pour que TOUT LE MONDE la voie,
+        // il faut cliquer sur "Exporter JSON" puis mettre ce fichier data.json sur GitHub.
+        // Sinon au prochain rechargement, le site re-lit le data.json de GitHub et ta modif disparaît.
         if (data) data.lastUpdate = new Date().toISOString();
         updateLastUpdate();
+        if (isAdminMode) {
+            window.__dirty = true;
+            showToast('✅ Modif visible pour toi. Clique sur "Exporter JSON" puis mets data.json sur GitHub pour que tout le monde la voie.', 'success');
+        }
     }
     // Ancienne saveData localStorage supprimée en mode AUTO
     
     function updateLastUpdate() {
+        // Si on est tombe sur le secours, on l'affiche pour ne plus croire que le site est a jour
+        const el = document.getElementById('lastUpdate');
+        if (data && data._source && data._source.startsWith('SECOURS') && el) {
+            el.textContent = '⚠️ data.json introuvable sur GitHub — données de secours affichées. Vérifie que data.json est à la racine, à côté de index.html, branche main.';
+            el.style.color = '#dc2626';
+            return;
+        }
+        if (el) el.style.color = '';
         if (data.lastUpdate) {
             const date = new Date(data.lastUpdate);
             const formatted = date.toLocaleDateString('fr-FR', { 
@@ -1673,6 +1722,31 @@
     // ============================================
     // EXPORT / IMPORT
     // ============================================
+    // --- Publier sur GitHub : ouvre directement l'édition de data.json ---
+    // Lien direct : github.com > USR11-2/USR-U11 > edit/main/data.json
+    // Tu n'as plus à chercher le fichier dans le repo.
+    function publishOnGitHub() {
+        if (data) data.lastUpdate = new Date().toISOString();
+        window.open('https://github.com/USR11-2/USR-U11/edit/main/data.json', '_blank');
+        showToast('1) Clique sur "Copier le JSON" ici, 2) Sur GitHub : Ctrl+A puis Ctrl+V, 3) Commit changes', 'info');
+    }
+    // Copie le JSON actuel (avec tes dernières modifs admin) pour le coller sur GitHub
+    function copyDataJson() {
+        if (data) data.lastUpdate = new Date().toISOString();
+        const text = JSON.stringify(data, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('✅ JSON copié ! Va sur GitHub, fais Ctrl+A puis Ctrl+V', 'success');
+            }).catch(() => fallbackCopy(text));
+        } else { fallbackCopy(text); }
+    }
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast('✅ JSON copié ! Va sur GitHub, fais Ctrl+A puis Ctrl+V', 'success'); }
+        catch (e) { showToast('Sélectionne et copie le JSON manuellement', 'error'); }
+        ta.remove();
+    }
     function exportData() {
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -1681,7 +1755,7 @@
         a.download = `data.json`; // <-- Tu re-uploades CE fichier sur GitHub, pas index.html
         a.click();
         URL.revokeObjectURL(url);
-        showToast('Données exportées', 'success');
+        showToast('✅ data.json téléchargé. Mets-le sur GitHub pour publier pour tout le monde.', 'success');
     }
     
     function importData(event) {
