@@ -273,8 +273,12 @@
     }
     
     .footer-admin-link {
-        opacity: 0.5;
-        font-size: 0.75rem;
+        opacity: 1;
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-decoration: underline;
+        padding: 10px 16px;
+        display: inline-block;
         transition: opacity 0.2s;
     }
     
@@ -996,7 +1000,7 @@
                 <p>© 2026-2027 US Raimbeaucourt. Tous droits réservés.</p>
                 <p class="mt-2">
                     <button class="footer-admin-link" onclick="openAdminLogin()">
-                        <i class="fas fa-lock mr-1"></i>Espace Admin
+                        🔐 Espace Admin — Cliquez ici pour vous connecter
                     </button>
                 </p>
             </div>
@@ -1257,6 +1261,8 @@
     // ============================================
     function init() {
         checkAdminSession();
+        // Acces direct : https://usr11-2.github.io/USR-U11/?admin=1 ouvre la fenetre de connexion
+        try { if (new URLSearchParams(location.search).get('admin') === '1') { setTimeout(openAdminLogin, 600); } } catch (e) {}
         loadData().then(() => {
             recalculateStandings();
             renderAll();
