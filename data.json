@@ -130,21 +130,21 @@
   ],
   "fixtures": [
     {
-      "homeId": 3,
-      "awayId": 1,
-      "date": "2026-11-21",
-      "competition": "Championnat U11 (niveau C)"
-    },
-    {
       "homeId": 7,
-      "awayId": 4,
-      "date": "2026-11-21",
+      "awayId": 1,
+      "date": "2026-12-05",
       "competition": "Championnat U11 (niveau C)"
     },
     {
       "homeId": 5,
+      "awayId": 3,
+      "date": "2026-12-05",
+      "competition": "Championnat U11 (niveau C)"
+    },
+    {
+      "homeId": 6,
       "awayId": 2,
-      "date": "2026-11-21",
+      "date": "2026-12-05",
       "competition": "Championnat U11 (niveau C)"
     }
   ],
@@ -170,5 +170,5 @@
       "goals": 1
     }
   ],
-  "lastUpdate": "2026-11-16T12:12:45.115Z"
+  "lastUpdate": "2026-12-01T15:51:43.840Z"
 }
