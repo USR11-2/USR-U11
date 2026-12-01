@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>US Raimbeaucourt 1966 - U11</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:1000px;margin:0 auto;padding:16px;background:#f4f6f8;color:#111}
+header{background:#0b5a2e;color:#fff;padding:20px;border-radius:12px}
+h1{margin:0}.sub{opacity:.9}
+.card{background:#fff;border-radius:12px;padding:16px;margin-top:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+th{background:#f0f0f0}.me{font-weight:800;color:#0b5a2e}
+button{background:#0b5a2e;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+#status{margin-top:8px;font-size:14px}
+</style></head>
+<body>
+<header><h1>US Raimbeaucourt 1966 - U11</h1><div class="sub">Championnat U11 (niveau C) - Saison 2026-2027</div>
+<button onclick="loadData(true)">🔄 Actualiser</button><div id="status">Chargement...</div></header>
+
+<div class="card"><h2>Classement</h2><div id="standings"></div></div>
+<div class="card"><h2>Résultats</h2><div id="results"></div></div>
+<div class="card"><h2>Prochains matchs</h2><div id="fixtures"></div></div>
+<div class="card"><h2>Buteurs US Raimbeaucourt</h2><div id="scorers"></div></div>
+<div class="card"><h2>Le Club</h2><p>US Raimbeaucourt, fondé en 1966. District Escaut - Division 2.</p><div id="club"></div></div>
+
+<script>
+const NAMES={1:"US Raimbeaucourt 1966",2:"Villers Pol",3:"Vieux Condés",4:"Lourches",5:"Neuvilly",6:"Marquette en Ostrevant",7:"Abscon"};
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("fr-FR");
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+async function loadData(manual){
+  const status=document.getElementById("status");
+  try{
+    // ANTI-CACHE : l'URL change à chaque fois, le navigateur ne peut pas servir l'ancienne version
+    const res=await fetch("data.json?v="+Date.now(),{cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const data=await res.json();
+    render(data);
+    status.textContent="✅ Données à jour — Dernière mise à jour : "+new Date(data.lastUpdate).toLocaleString("fr-FR")+(manual?" (actualisé à l'instant)":"");
+  }catch(e){
+    status.textContent="⚠️ Impossible de charger data.json ("+e.message+") — vérifie que data.json est bien à la racine du dépôt, à côté de index.html";
+  }
+}
+function render(data){
+  const teams=[...data.teams].sort((a,b)=> b.points-a.points || (b.goalsFor-b.goalsAgainst)-(a.goalsFor-a.goalsAgainst) || b.goalsFor-a.goalsFor);
+  document.getElementById("standings").innerHTML="<table><tr><th>Pos</th><th>Équipe</th><th>Pts</th><th>J</th><th>G</th><th>N</th><th>P</th><th>BP</th><th>BC</th><th>Diff</th></tr>"+teams.map((t,i)=>`<tr class="${t.id===1?"me":""}"><td>${i+1}</td><td>${esc(NAMES[t.id]||t.name)}</td><td>${t.points}</td><td>${t.matches}</td><td>${t.wins}</td><td>${t.draws}</td><td>${t.losses}</td><td>${t.goalsFor}</td><td>${t.goalsAgainst}</td><td>${t.goalsFor-t.goalsAgainst>0?"+":""}${t.goalsFor-t.goalsAgainst}</td></tr>`).join("")+"</table>";
+  document.getElementById("results").innerHTML="<table><tr><th>Date</th><th>Domicile</th><th>Score</th><th>Extérieur</th><th>Compétition</th></tr>"+data.matches.map(m=>`<tr><td>${fmt(m.date)}</td><td>${esc(NAMES[m.homeId])}</td><td><b>${m.homeGoals} - ${m.awayGoals}</b></td><td>${esc(NAMES[m.awayId])}</td><td>${esc(m.competition)}</td></tr>`).join("")+"</table>";
+  document.getElementById("fixtures").innerHTML="<table><tr><th>Date</th><th>Domicile</th><th></th><th>Extérieur</th><th>Compétition</th></tr>"+data.fixtures.map(m=>`<tr><td>${fmt(m.date)}</td><td>${esc(NAMES[m.homeId])}</td><td>vs</td><td>${esc(NAMES[m.awayId])}</td><td>${esc(m.competition)}</td></tr>`).join("")+"</table>";
+  document.getElementById("scorers").innerHTML="<table><tr><th>Pos</th><th>Joueur</th><th>Buts</th></tr>"+[...data.scorers].sort((a,b)=>b.goals-a.goals).map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.name.toUpperCase())}</td><td>${s.goals}</td></tr>`).join("")+"</table>";
+  const us=data.teams.find(t=>t.id===1);
+  document.getElementById("club").innerHTML=`<p>Matchs joués ${us.matches} — Buts marqués ${us.goalsFor} — Buts encaissés ${us.goalsAgainst} — Différence +${us.goalsFor-us.goalsAgainst}</p>`;
+}
+loadData(false);
+// Re-vérifie automatiquement toutes les 60 secondes si la page reste ouverte
+setInterval(()=>loadData(false),60000);
+</script></body></html>
