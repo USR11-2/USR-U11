@@ -170,7 +170,16 @@
       "goals": 1
     }
   ],
-  "lastUpdate": "2026-12-01T22:23:58.623Z",
+  "lastUpdate": "2026-12-01T22:26:23.677Z",
   "_source": "data.json",
-  "friendlyMatches": []
+  "friendlyMatches": [
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "SC DOUAI",
+      "date": "2026-11-21",
+      "homeGoals": 6,
+      "awayGoals": 2,
+      "competition": "Amical"
+    }
+  ]
 }
