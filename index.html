@@ -982,13 +982,19 @@
             <i class="fas fa-database mr-2"></i>Gestion des Données
         </h2>
         <div class="card p-6">
-            <p class="text-gray-700 mb-4">⚠️ En mode Admin, tes modifs sont d'abord visibles pour toi seul (aperçu). Pour les publier pour tout le monde, en 2 clics :<br><b>1)</b> Clique sur <b>Publier sur GitHub</b> → ça ouvre la page d'édition de ton data.json sur GitHub.<br><b>2)</b> Sur GitHub, sélectionne tout le texte (<b>Ctrl + A</b>), colle ton nouveau JSON (<b>Ctrl + V</b>) après avoir cliqué sur <b>Copier le JSON</b> ici, puis <b>Commit changes</b>.<br>Le site se met à jour tout seul pour tout le monde, sans passer par ton PC en local.</p>
+            <p class="text-gray-700 mb-4">⚠️ En mode Admin, tes modifs sont d'abord visibles pour toi seul (aperçu). Pour les publier pour tout le monde, en 2 clics :<br><b>1)</b> Clique sur <b>Publier sur GitHub</b> → ça ouvre la page d'édition de ton data.json sur GitHub.<br><b>Encore plus simple :</b> clique sur <b>Publier automatiquement sur GitHub</b> (il te demandera une clé une seule fois, voir ci-dessous). Plus besoin de copier-coller.<br><b>Sinon, en manuel :</b><br><b>2)</b> Sur GitHub, sélectionne tout le texte (<b>Ctrl + A</b>), colle ton nouveau JSON (<b>Ctrl + V</b>) après avoir cliqué sur <b>Copier le JSON</b> ici, puis <b>Commit changes</b>.<br>Le site se met à jour tout seul pour tout le monde, sans passer par ton PC en local.</p>
             <div class="flex flex-wrap gap-3">
                 <button class="btn-primary" onclick="exportData()">
                     <i class="fas fa-download mr-2"></i>Exporter JSON
                 </button>
                 <button class="btn-primary" onclick="publishOnGitHub()" style="background:linear-gradient(135deg,#111 0%,#333 100%)">
                     <i class="fab fa-github mr-2"></i>Publier sur GitHub
+                </button>
+                <button class="btn-primary" onclick="publishAuto()" style="background:linear-gradient(135deg,#0a5b2a 0%,#0f7a39 100%)">
+                    <i class="fas fa-bolt mr-2"></i>Publier automatiquement sur GitHub
+                </button>
+                <button class="btn-secondary" onclick="forgetGitHubToken()" title="Effacer la clé enregistrée dans ce navigateur">
+                    <i class="fas fa-key mr-2"></i>Effacer ma clé
                 </button>
                 <button class="btn-secondary" onclick="copyDataJson()">
                     <i class="fas fa-copy mr-2"></i>Copier le JSON
@@ -1831,6 +1837,61 @@
         showToast('1) Clique sur "Copier le JSON" ici, 2) Sur GitHub : Ctrl+A puis Ctrl+V, 3) Commit changes', 'info');
     }
     // Copie le JSON actuel (avec tes dernières modifs admin) pour le coller sur GitHub
+    // --- PUBLICATION AUTO SUR GITHUB (sans copier-coller) ---
+    // Comment ça marche : on utilise l'API GitHub pour réécrire data.json directement.
+    // Il faut une clé (token). Elle n'est JAMAIS mise dans index.html.
+    // Elle est gardée dans ton navigateur (sessionStorage = effacée quand tu fermes l'onglet).
+    // Crée-la ici : github.com > Settings (ta photo en haut à droite) > Developer settings
+    // > Personal access tokens > Tokens (fine-grained) > Generate new token
+    // > Repository access : Only select repositories > USR-U11 > Permissions : Contents = Read and write
+    // > Generate token, puis colle-la quand le site te la demande.
+    // Si un jour tu as un doute, tu la supprimes dans GitHub et elle ne marche plus.
+    const GH_REPO = 'USR11-2/USR-U11';
+    const GH_FILE = 'data.json';
+    const GH_BRANCH = 'main';
+    function getGitHubToken() { try { return sessionStorage.getItem('gh_token') || ''; } catch (e) { return ''; } }
+    function forgetGitHubToken() {
+        try { sessionStorage.removeItem('gh_token'); } catch (e) {}
+        showToast('Clé effacée de ce navigateur', 'info');
+    }
+    function b64Utf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+        return btoa(bin);
+    }
+    async function publishAuto() {
+        if (!isAdminMode) { showToast('Connecte-toi en admin d\'abord', 'error'); return; }
+        let token = getGitHubToken();
+        if (!token) {
+            token = prompt('Colle ta clé GitHub (token) :\n\nElle ne sera enregistrée QUE dans cet onglet, jamais dans le fichier du site.\nTu la crées dans : GitHub > Settings > Developer settings > Personal access tokens > Fine-grained, repo USR-U11, Contents = Read and write.');
+            if (!token) return;
+            token = token.trim();
+            try { sessionStorage.setItem('gh_token', token); } catch (e) {}
+        }
+        if (data) data.lastUpdate = new Date().toISOString();
+        const content = JSON.stringify(data, null, 2);
+        showToast('Publication en cours sur GitHub...', 'info');
+        try {
+            // 1) On récupère le SHA actuel du fichier (obligatoire pour le remplacer)
+            const getRes = await fetch('https://api.github.com/repos/' + GH_REPO + '/contents/' + GH_FILE + '?ref=' + GH_BRANCH, { headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' } });
+            if (getRes.status === 401 || getRes.status === 403) { forgetGitHubToken(); showToast('Clé refusée par GitHub. Vérifie la clé et les droits Contents = Read and write sur USR-U11.', 'error'); return; }
+            if (!getRes.ok) { showToast('Impossible de lire data.json sur GitHub (erreur ' + getRes.status + '). Vérifie que le fichier existe bien.', 'error'); return; }
+            const current = await getRes.json();
+            // 2) On réécrit le fichier
+            const putRes = await fetch('https://api.github.com/repos/' + GH_REPO + '/contents/' + GH_FILE, {
+                method: 'PUT',
+                headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: 'Mise à jour automatique depuis le site admin', content: b64Utf8(content), sha: current.sha, branch: GH_BRANCH })
+            });
+            if (putRes.status === 401 || putRes.status === 403) { forgetGitHubToken(); showToast('Clé refusée au moment d\'écrire. Droits insuffisants.', 'error'); return; }
+            if (!putRes.ok) { const err = await putRes.text(); showToast('Échec de la publication (' + putRes.status + ') : ' + err.slice(0, 120), 'error'); return; }
+            window.__dirty = false;
+            showToast('✅ Publié automatiquement sur GitHub ! Recharge la page dans 1 min, tout le monde verra la mise à jour.', 'success');
+            updateLastUpdate();
+        } catch (e) {
+            showToast('Erreur réseau : ' + e.message, 'error');
+        }
+    }
     function copyDataJson() {
         if (data) data.lastUpdate = new Date().toISOString();
         const text = JSON.stringify(data, null, 2);
