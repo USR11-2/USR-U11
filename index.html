@@ -820,7 +820,28 @@
     </section>
 
     <!-- Buteurs -->
-    <section id="buteurs" class="mb-12">
+        <!-- Matchs Amicaux : ne comptent PAS pour le classement -->
+    <section id="amicaux" class="mb-12">
+        <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
+            <h2 class="text-2xl md:text-3xl font-bold text-gradient">
+                <i class="fas fa-handshake mr-2"></i>Matchs Amicaux
+            </h2>
+            <button class="btn-primary admin-only" onclick="openFriendlyModal()">
+                <i class="fas fa-plus mr-2"></i>Ajouter un match amical
+            </button>
+        </div>
+        <p class="text-gray-600 text-sm mb-3">Contre des équipes hors championnat. Ces matchs <b>ne changent pas le classement</b>, ils sont juste affichés ici. Tu peux taper le nom de l'équipe à la main.</p>
+        <div class="card overflow-hidden">
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Date</th><th>Domicile</th><th>Score</th><th>Extérieur</th><th class="admin-only">Actions</th></tr></thead>
+                    <tbody id="friendlyBody"><tr><td colspan="5" class="text-center text-gray-500 py-8">Aucun match amical enregistré</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+<section id="buteurs" class="mb-12">
         <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h2 class="text-2xl md:text-3xl font-bold text-gradient">
                 <i class="fas fa-fire mr-2"></i>Meilleurs Buteurs
@@ -1032,7 +1053,23 @@
     </div>
 </div>
 
-<!-- Modal Team -->
+ <!-- Modal Match Amical -->
+ <div id="friendlyModal" class="modal"><div class="modal-content"><div class="p-6">
+  <h3 class="text-2xl font-bold mb-4 text-gradient">Ajouter un match amical</h3>
+  <div class="space-y-4">
+   <div><label class="block text-sm font-medium mb-2">Date</label><input type="date" id="friendlyDate"></div>
+   <div><label class="block text-sm font-medium mb-2">Équipe à domicile (tape le nom à la main)</label><input type="text" id="friendlyHome" list="friendlyTeams" placeholder="Ex : US Raimbeaucourt 1966" value="US Raimbeaucourt 1966"></div>
+   <div><label class="block text-sm font-medium mb-2">Équipe à l'extérieur (tape le nom à la main)</label><input type="text" id="friendlyAway" list="friendlyTeams" placeholder="Ex : FC Exemple"></div>
+   <datalist id="friendlyTeams"><option value="US Raimbeaucourt 1966"></option></datalist>
+   <div class="grid grid-cols-2 gap-4">
+    <div><label class="block text-sm font-medium mb-2">Buts domicile (vide = match à venir)</label><input type="number" id="friendlyHomeGoals" min="0" placeholder="—"></div>
+    <div><label class="block text-sm font-medium mb-2">Buts extérieur (vide = match à venir)</label><input type="number" id="friendlyAwayGoals" min="0" placeholder="—"></div>
+   </div>
+   <p class="text-sm text-gray-600">Astuce : laisse les scores vides si le match n'est pas encore joué, il s'affichera en « à venir ».</p>
+  </div>
+  <div class="flex gap-3 mt-6"><button class="btn-secondary flex-1" onclick="closeModal('friendlyModal')">Annuler</button><button class="btn-primary flex-1" onclick="addFriendly()">Ajouter</button></div>
+ </div></div></div>
+ <!-- Modal Team -->
 <div id="teamModal" class="modal">
     <div class="modal-content">
         <div class="p-6">
@@ -1225,6 +1262,7 @@
         matches: [],
         fixtures: [],
         scorers: [],
+        friendlyMatches: [],
         lastUpdate: null
     };
     
@@ -1253,6 +1291,7 @@
             { homeId: 5, awayId: 2, date: "2026-11-21", competition: "Championnat U11 (niveau C)" }
         ],
         scorers: [],
+        friendlyMatches: [],
         lastUpdate: new Date("2026-11-15T18:00:00").toISOString()
     };
     
@@ -1339,12 +1378,67 @@
     // RENDU
     // ============================================
     function renderAll() {
+        if (!Array.isArray(data.friendlyMatches)) data.friendlyMatches = [];
         renderStandings();
         renderResults();
         renderFixtures();
+        renderFriendly();
         renderScorers();
         renderStats();
         updateTeamSelects();
+    }
+    // --- MATCHS AMICAUX : noms libres, JAMAIS dans le classement ---
+    // On ne touche pas à recalculateStandings() : il ne lit que data.matches (championnat).
+    // data.friendlyMatches n'est lu que par renderFriendly(), donc zéro impact sur les points.
+    function renderFriendly() {
+        const tbody = document.getElementById('friendlyBody');
+        if (!tbody) return;
+        if (!Array.isArray(data.friendlyMatches)) data.friendlyMatches = [];
+        if (data.friendlyMatches.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center text-gray-500 py-8">Aucun match amical enregistré</td></tr>';
+            return;
+        }
+        const withIdx = data.friendlyMatches.map((m, idx) => ({ m, idx }));
+        withIdx.sort((a, b) => new Date(a.m.date) - new Date(b.m.date));
+        tbody.innerHTML = withIdx.map(({ m, idx }) => {
+            const played = m.homeGoals !== null && m.homeGoals !== undefined && m.homeGoals !== '' && m.awayGoals !== null && m.awayGoals !== undefined && m.awayGoals !== '';
+            const score = played ? `<b>${m.homeGoals} - ${m.awayGoals}</b>` : '<span class="text-gray-400">à venir</span>';
+            const isClub = (m.homeName || '').includes('Raimbeaucourt') || (m.awayName || '').includes('Raimbeaucourt');
+            return `<tr class="${isClub ? 'bg-green-50' : ''}"><td>${new Date(m.date).toLocaleDateString('fr-FR')}</td><td class="font-semibold">${m.homeName || ''}</td><td class="text-center">${score}</td><td class="font-semibold">${m.awayName || ''}</td><td class="admin-only"><button class="btn-danger" onclick="deleteFriendly(${idx})"><i class="fas fa-trash"></i></button></td></tr>`;
+        }).join('');
+        // Proposer les noms déjà utilisés dans le datalist
+        const dl = document.getElementById('friendlyTeams');
+        if (dl) {
+            const names = new Set(['US Raimbeaucourt 1966']);
+            data.friendlyMatches.forEach(x => { if (x.homeName) names.add(x.homeName); if (x.awayName) names.add(x.awayName); });
+            (data.teams || []).forEach(t => names.add(t.name));
+            dl.innerHTML = [...names].map(n => `<option value="${n.replace(/"/g, '&quot;')}"></option>`).join('');
+        }
+    }
+    function openFriendlyModal() {
+        const d = document.getElementById('friendlyDate'); if (d && !d.value) d.value = new Date().toISOString().slice(0, 10);
+        document.getElementById('friendlyModal').classList.add('active');
+    }
+    function addFriendly() {
+        const homeName = (document.getElementById('friendlyHome').value || '').trim();
+        const awayName = (document.getElementById('friendlyAway').value || '').trim();
+        const date = document.getElementById('friendlyDate').value;
+        const hg = document.getElementById('friendlyHomeGoals').value;
+        const ag = document.getElementById('friendlyAwayGoals').value;
+        if (!homeName || !awayName) { showToast('Remplis les 2 noms d\'équipes', 'error'); return; }
+        if (!date) { showToast('Choisis une date', 'error'); return; }
+        if (homeName.toLowerCase() === awayName.toLowerCase()) { showToast('Une équipe ne peut pas jouer contre elle-même', 'error'); return; }
+        if ((hg === '' && ag !== '') || (hg !== '' && ag === '')) { showToast('Remplis les 2 scores, ou laisse les 2 vides si le match n\'est pas joué', 'error'); return; }
+        if (!Array.isArray(data.friendlyMatches)) data.friendlyMatches = [];
+        data.friendlyMatches.push({ homeName, awayName, date, homeGoals: hg === '' ? null : parseInt(hg), awayGoals: ag === '' ? null : parseInt(ag), competition: 'Amical' });
+        saveData(); renderAll(); closeModal('friendlyModal');
+        document.getElementById('friendlyHomeGoals').value = ''; document.getElementById('friendlyAwayGoals').value = ''; document.getElementById('friendlyAway').value = '';
+        showToast('Match amical ajouté — pense à Publier sur GitHub pour que tout le monde le voie', 'success');
+    }
+    function deleteFriendly(idx) {
+        if (!confirm('Supprimer ce match amical ?')) return;
+        data.friendlyMatches.splice(idx, 1);
+        saveData(); renderAll(); showToast('Match amical supprimé', 'success');
     }
     
     function renderStandings() {
