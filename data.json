@@ -170,7 +170,7 @@
       "goals": 1
     }
   ],
-  "lastUpdate": "2026-12-01T22:26:23.677Z",
+  "lastUpdate": "2026-12-01T22:28:32.693Z",
   "_source": "data.json",
   "friendlyMatches": [
     {
@@ -179,6 +179,14 @@
       "date": "2026-11-21",
       "homeGoals": 6,
       "awayGoals": 2,
+      "competition": "Amical"
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "US Raimbeaucourt U10",
+      "date": "2026-12-01",
+      "homeGoals": 5,
+      "awayGoals": 0,
       "competition": "Amical"
     }
   ]
