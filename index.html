@@ -1319,23 +1319,43 @@
         }, 60000);
     }
     // Bouton manuel dispo dans la console / a brancher si tu veux : refreshData()
-    function refreshData() { return loadData().then(() => { recalculateStandings(); renderAll(); updateLastUpdate(); showToast('Données actualisées depuis data.json', 'success'); }); }
+    function refreshData() { if (window.__dirty && !confirm('Tu as des modifs NON PUBLIÉES. Les recharger depuis GitHub va les effacer. Continuer ?')) return Promise.resolve(); window.__dirty = false; try { localStorage.removeItem('usr_u11_draft'); } catch (e) {} return loadData(true).then(() => { recalculateStandings(); renderAll(); updateLastUpdate(); showToast('Données actualisées depuis data.json', 'success'); }); }
     
-    async function loadData() {
-        // Mode AUTO : on lit data.json sur GitHub, JAMAIS le localStorage.
-        // Quand tu modifies data.json directement sur github.com, tout le monde voit la MAJ
-        // sans re-uploader index.html et sans passer par ton PC.
+    async function loadData(force) {
+        // Si tu as des modifs non publiées, on NE les écrase JAMAIS avec le data.json de GitHub.
+        // C'était ça qui faisait disparaître tes modifs toutes les 60 secondes (setInterval dans init).
+        if (window.__dirty && !force) { console.log('⏸️ Actualisation auto ignorée : modifs non publiées en cours'); return data; }
+        let fetched = null, fetchedBase = '';
         for (const base of DATA_URLS) {
             try {
                 const res = await fetch(base + '?v=' + Date.now(), { cache: 'no-store' });
                 if (!res.ok) { console.warn('data.json echoue sur', base, res.status); continue; }
                 const json = await res.json();
                 if (!json || !Array.isArray(json.teams)) { console.warn('data.json invalide sur', base); continue; }
-                data = json;
-                data._source = base; // pour l'affichage, debug uniquement
-                console.log('✅ Données chargées depuis', base, 'lastUpdate =', data.lastUpdate);
-                return data;
+                fetched = json; fetchedBase = base; break;
             } catch (e) { console.warn('data.json echoue sur', base, e); }
+        }
+        if (fetched) {
+            // Brouillon local (tes modifs non publiées, sauvées par saveData) ?
+            let draft = null;
+            try { draft = JSON.parse(localStorage.getItem('usr_u11_draft') || 'null'); } catch (e) {}
+            if (draft && Array.isArray(draft.teams)) {
+                if (draft.lastUpdate && fetched.lastUpdate && draft.lastUpdate <= fetched.lastUpdate) {
+                    // Le data.json GitHub est aussi récent ou plus récent que le brouillon :
+                    // c'est que le brouillon a déjà été publié (manuellement ou par quelqu'un d'autre).
+                    try { localStorage.removeItem('usr_u11_draft'); } catch (e) {}
+                } else {
+                    // Brouillon plus récent que GitHub : on garde TES modifs, on n'écrase pas.
+                    data = draft; data._source = 'Brouillon local non publié';
+                    window.__dirty = true;
+                    console.log('✅ Brouillon local restauré (plus récent que GitHub)');
+                    return data;
+                }
+            }
+            data = fetched;
+            data._source = fetchedBase;
+            console.log('✅ Données chargées depuis', fetchedBase, 'lastUpdate =', data.lastUpdate);
+            return data;
         }
         // Si VRAIMENT aucune adresse ne marche, on affiche les donnees de secours
         // MAIS on le dit clairement, on ne fait plus semblant que tout va bien.
@@ -1353,7 +1373,10 @@
         updateLastUpdate();
         if (isAdminMode) {
             window.__dirty = true;
-            showToast('✅ Modif visible pour toi. Clique sur "Exporter JSON" puis mets data.json sur GitHub pour que tout le monde la voie.', 'success');
+            // Brouillon de secours : si la page se recharge ou si tu fermes l'onglet
+            // avant d'avoir publié, tes modifs sont restaurées au prochain chargement.
+            try { const copy = JSON.parse(JSON.stringify(data)); delete copy._source; localStorage.setItem('usr_u11_draft', JSON.stringify(copy)); } catch (e) {}
+            showToast('✅ Modif enregistrée dans ce navigateur. Clique sur « Publier » pour que tout le monde la voie.', 'success');
         }
     }
     // Ancienne saveData localStorage supprimée en mode AUTO
@@ -1919,6 +1942,7 @@
             if (putRes.status === 401 || putRes.status === 403) { forgetGitHubToken(); showToast('Clé refusée au moment d\'écrire. Droits insuffisants.', 'error'); return; }
             if (!putRes.ok) { const err = await putRes.text(); showToast('Échec de la publication (' + putRes.status + ') : ' + err.slice(0, 120), 'error'); return; }
             window.__dirty = false;
+            try { localStorage.removeItem('usr_u11_draft'); } catch (e) {}
             showToast('✅ Publié automatiquement sur GitHub ! Recharge la page dans 1 min, tout le monde verra la mise à jour.', 'success');
             updateLastUpdate();
         } catch (e) {
