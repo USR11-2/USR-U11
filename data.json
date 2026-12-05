@@ -203,7 +203,7 @@
       "goals": 1
     }
   ],
-  "lastUpdate": "2026-12-05T17:10:00.916Z",
+  "lastUpdate": "2026-12-05T17:19:06.315Z",
   "_source": "data.json",
   "friendlyMatches": [
     {
@@ -239,7 +239,7 @@
       "competition": "Amical"
     },
     {
-      "homeName": "US Phalempin",
+      "homeName": "US Raimbeaucourt 1966",
       "awayName": "Tournoi",
       "date": "2027-01-10",
       "homeGoals": null,
@@ -247,8 +247,8 @@
       "competition": "Amical"
     },
     {
-      "homeName": "US Phalempin",
-      "awayName": "FC Pevele",
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "FC PEVELE",
       "date": "2027-01-16",
       "homeGoals": null,
       "awayGoals": null,
