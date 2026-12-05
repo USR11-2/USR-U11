@@ -1525,6 +1525,7 @@
             return;
         }
         
+        data.fixtures.forEach((f, i) => { if (f.id == null) f.id = Date.now() + i; });
         const sorted = [...data.fixtures].sort((a, b) => new Date(a.date) - new Date(b.date));
         
         tbody.innerHTML = sorted.map((fixture, idx) => {
@@ -1540,7 +1541,8 @@
                     <td class="${awayTeam?.name.includes('Raimbeaucourt') ? 'font-semibold' : ''}">${awayTeam?.name || 'Inconnu'}</td>
                     <td>${fixture.competition}</td>
                     <td class="admin-only">
-                        <button class="btn-danger" onclick="deleteFixture(${idx})">
+                        <button class="btn-primary mr-2" style="padding:6px 12px;font-size:0.875rem" title="Saisir le score : le match passe en Résultats et le classement se recalcule" onclick="validateFixtureResult(${fixture.id})">✅ Score</button>
+                        <button class="btn-danger" onclick="deleteFixture(${fixture.id})">
                             <i class="fas fa-trash"></i>
                         </button>
                     </td>
@@ -1556,6 +1558,8 @@
             return;
         }
         
+        // Donne un id stable aux anciens buteurs qui n'en ont pas (données déjà sur GitHub)
+        data.scorers.forEach((s, i) => { if (s.id == null) s.id = Date.now() + i; s.goals = Number(s.goals) || 0; });
         const sorted = [...data.scorers].sort((a, b) => b.goals - a.goals);
         
         tbody.innerHTML = sorted.map((scorer, idx) => `
@@ -1564,10 +1568,10 @@
                 <td class="font-semibold">${scorer.name}</td>
                 <td class="font-bold text-lg">${scorer.goals}</td>
                 <td class="admin-only">
-                    <button class="btn-warning mr-2" onclick="editScorer(${idx})">
+                    <button class="btn-warning mr-2" onclick="editScorer(${scorer.id})">
                         <i class="fas fa-edit"></i>
                     </button>
-                    <button class="btn-danger" onclick="deleteScorer(${idx})">
+                    <button class="btn-danger" onclick="deleteScorer(${scorer.id})">
                         <i class="fas fa-trash"></i>
                     </button>
                 </td>
@@ -1720,35 +1724,61 @@
             return;
         }
         
-        data.fixtures.push({ homeId, awayId, date, competition });
+        data.fixtures.push({ id: Date.now(), homeId, awayId, date, competition });
         saveData();
         renderAll();
         closeModal('fixtureModal');
         showToast('Match programmé', 'success');
     }
     
-    function deleteFixture(idx) {
+    function deleteFixture(id) {
         if (!confirm('Supprimer ce match ?')) return;
-        data.fixtures.splice(idx, 1);
+        const i = data.fixtures.findIndex(f => f.id === id);
+        if (i === -1) return;
+        data.fixtures.splice(i, 1);
         saveData();
         renderAll();
         showToast('Match supprimé', 'success');
     }
+
+    // Saisir le score d'un match programmé : il bascule en Résultats + classement recalculé
+    function validateFixtureResult(id) {
+        const i = data.fixtures.findIndex(f => f.id === id);
+        if (i === -1) return;
+        const fixture = data.fixtures[i];
+        const homeTeam = data.teams.find(x => x.id === fixture.homeId);
+        const awayTeam = data.teams.find(x => x.id === fixture.awayId);
+        const homeGoals = prompt(`Score - ${homeTeam ? homeTeam.name : 'Domicile'} :`, '');
+        if (homeGoals === null || homeGoals === '') return;
+        const awayGoals = prompt(`Score - ${awayTeam ? awayTeam.name : 'Extérieur'} :`, '');
+        if (awayGoals === null || awayGoals === '') return;
+        const hg = parseInt(homeGoals), ag = parseInt(awayGoals);
+        if (!Number.isFinite(hg) || !Number.isFinite(ag) || hg < 0 || ag < 0) { showToast('Score invalide', 'error'); return; }
+        if (!confirm(`Valider ${homeTeam ? homeTeam.name : ''} ${hg} - ${ag} ${awayTeam ? awayTeam.name : ''} ?\nLe match passera dans Résultats et le classement sera recalculé.`)) return;
+        // 1) On retire des Prochains matchs, 2) on ajoute aux Résultats, 3) on recalcule
+        data.fixtures.splice(i, 1);
+        data.matches.push({ homeId: fixture.homeId, awayId: fixture.awayId, homeGoals: hg, awayGoals: ag, date: fixture.date, competition: fixture.competition });
+        recalculateStandings();
+        saveData();
+        renderAll();
+        showToast('Résultat validé, classement recalculé', 'success');
+    }
     
     function addScorer() {
         const name = document.getElementById('scorerName').value.trim();
-        const goals = parseInt(document.getElementById('scorerGoals').value);
+        const goals = parseInt(document.getElementById('scorerGoals').value) || 0;
         
         if (!name) {
             showToast('Veuillez entrer un nom de joueur', 'error');
             return;
         }
         
+        const goalsSafe = Number.isFinite(goals) ? goals : 0;
         const existing = data.scorers.find(s => s.name.toLowerCase() === name.toLowerCase());
         if (existing) {
-            existing.goals = goals;
+            existing.goals = goalsSafe;
         } else {
-            data.scorers.push({ name, goals });
+            data.scorers.push({ id: Date.now(), name, goals: goalsSafe });
         }
         
         saveData();
@@ -1757,8 +1787,9 @@
         showToast('Buteur mis à jour', 'success');
     }
     
-    function editScorer(idx) {
-        const scorer = data.scorers[idx];
+    function editScorer(id) {
+        const scorer = data.scorers.find(s => s.id === id) || data.scorers[id];
+        if (!scorer) return;
         const newGoals = prompt(`Nombre de buts pour ${scorer.name}:`, scorer.goals);
         if (newGoals !== null) {
             scorer.goals = parseInt(newGoals) || 0;
@@ -1768,9 +1799,11 @@
         }
     }
     
-    function deleteScorer(idx) {
+    function deleteScorer(id) {
         if (!confirm('Supprimer ce buteur ?')) return;
-        data.scorers.splice(idx, 1);
+        const i = data.scorers.findIndex(s => s.id === id);
+        if (i === -1) return;
+        data.scorers.splice(i, 1);
         saveData();
         renderAll();
         showToast('Buteur supprimé', 'success');
