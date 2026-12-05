@@ -143,6 +143,27 @@
       "date": "2026-12-05",
       "competition": "Championnat U11 (niveau C)",
       "id": 1796489947098
+    },
+    {
+      "id": 1796490470774,
+      "homeId": 2,
+      "awayId": 4,
+      "date": "2027-01-23",
+      "competition": "Championnat U11 (niveau C)"
+    },
+    {
+      "id": 1796490487364,
+      "homeId": 1,
+      "awayId": 6,
+      "date": "2027-01-23",
+      "competition": "Championnat U11 (niveau C)"
+    },
+    {
+      "id": 1796490504196,
+      "homeId": 3,
+      "awayId": 7,
+      "date": "2027-01-23",
+      "competition": "Championnat U11 (niveau C)"
     }
   ],
   "scorers": [
@@ -182,7 +203,7 @@
       "goals": 1
     }
   ],
-  "lastUpdate": "2026-12-05T17:01:05.997Z",
+  "lastUpdate": "2026-12-05T17:10:00.916Z",
   "_source": "data.json",
   "friendlyMatches": [
     {
@@ -199,6 +220,38 @@
       "date": "2026-11-26",
       "homeGoals": 5,
       "awayGoals": 0,
+      "competition": "Amical"
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "Ol. Henin",
+      "date": "2026-12-12",
+      "homeGoals": null,
+      "awayGoals": null,
+      "competition": "Amical"
+    },
+    {
+      "homeName": "US Phalempin",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-12-19",
+      "homeGoals": null,
+      "awayGoals": null,
+      "competition": "Amical"
+    },
+    {
+      "homeName": "US Phalempin",
+      "awayName": "Tournoi",
+      "date": "2027-01-10",
+      "homeGoals": null,
+      "awayGoals": null,
+      "competition": "Amical"
+    },
+    {
+      "homeName": "US Phalempin",
+      "awayName": "FC Pevele",
+      "date": "2027-01-16",
+      "homeGoals": null,
+      "awayGoals": null,
       "competition": "Amical"
     }
   ]
