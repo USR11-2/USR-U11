@@ -3,13 +3,13 @@
     {
       "id": 1,
       "name": "US Raimbeaucourt 1966",
-      "matches": 1,
-      "wins": 1,
+      "matches": 2,
+      "wins": 2,
       "draws": 0,
       "losses": 0,
-      "goalsFor": 7,
+      "goalsFor": 14,
       "goalsAgainst": 1,
-      "points": 3
+      "points": 6
     },
     {
       "id": 2,
@@ -69,12 +69,12 @@
     {
       "id": 7,
       "name": "ABSCON JS",
-      "matches": 1,
+      "matches": 2,
       "wins": 0,
       "draws": 0,
-      "losses": 1,
+      "losses": 2,
       "goalsFor": 0,
-      "goalsAgainst": 5,
+      "goalsAgainst": 12,
       "points": 0
     }
   ],
@@ -126,51 +126,63 @@
       "awayGoals": 7,
       "date": "2026-11-14",
       "competition": "Championnat U11 (niveau C)"
+    },
+    {
+      "homeId": 7,
+      "awayId": 1,
+      "homeGoals": 0,
+      "awayGoals": 7,
+      "date": "2026-12-05",
+      "competition": "Championnat U11 (niveau C)"
     }
   ],
   "fixtures": [
     {
-      "homeId": 7,
-      "awayId": 1,
-      "date": "2026-12-05",
-      "competition": "Championnat U11 (niveau C)"
-    },
-    {
       "homeId": 5,
       "awayId": 3,
       "date": "2026-12-05",
-      "competition": "Championnat U11 (niveau C)"
-    },
-    {
-      "homeId": 6,
-      "awayId": 2,
-      "date": "2026-12-05",
-      "competition": "Championnat U11 (niveau C)"
+      "competition": "Championnat U11 (niveau C)",
+      "id": 1796489947098
     }
   ],
   "scorers": [
     {
       "name": "Jules",
-      "goals": 2
+      "goals": 2,
+      "id": 1796489947098
     },
     {
       "name": "Elyo",
-      "goals": 1
+      "goals": 2,
+      "id": 1796489947099
     },
     {
       "name": "Sacha",
-      "goals": 2
+      "goals": 2,
+      "id": 1796489947100
     },
     {
       "name": "Nathan",
-      "goals": 1
+      "goals": 4,
+      "id": 1796489947101
     },
     {
       "name": "Timeo",
+      "goals": 1,
+      "id": 1796489947102
+    },
+    {
+      "id": 1796489984654,
+      "name": "Clément",
+      "goals": 2
+    },
+    {
+      "id": 1796489991134,
+      "name": "Celestin",
       "goals": 1
     }
   ],
-  "lastUpdate": "2026-12-01T23:00:17.947Z",
+  "lastUpdate": "2026-12-05T17:01:05.997Z",
   "_source": "data.json",
   "friendlyMatches": [
     {
