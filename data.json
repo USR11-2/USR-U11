@@ -25,12 +25,12 @@
     {
       "id": 3,
       "name": "ENT. VCF-FCM 2",
-      "matches": 2,
+      "matches": 3,
       "wins": 2,
       "draws": 0,
-      "losses": 0,
-      "goalsFor": 11,
-      "goalsAgainst": 6,
+      "losses": 1,
+      "goalsFor": 12,
+      "goalsAgainst": 10,
       "points": 6
     },
     {
@@ -47,13 +47,13 @@
     {
       "id": 5,
       "name": "NEUVILLY AS",
-      "matches": 2,
-      "wins": 0,
+      "matches": 3,
+      "wins": 1,
       "draws": 0,
       "losses": 2,
-      "goalsFor": 5,
-      "goalsAgainst": 10,
-      "points": 0
+      "goalsFor": 9,
+      "goalsAgainst": 11,
+      "points": 3
     },
     {
       "id": 6,
@@ -134,16 +134,17 @@
       "awayGoals": 7,
       "date": "2026-12-05",
       "competition": "Championnat U11 (niveau C)"
-    }
-  ],
-  "fixtures": [
+    },
     {
       "homeId": 5,
       "awayId": 3,
+      "homeGoals": 4,
+      "awayGoals": 1,
       "date": "2026-12-05",
-      "competition": "Championnat U11 (niveau C)",
-      "id": 1796489947098
-    },
+      "competition": "Championnat U11 (niveau C)"
+    }
+  ],
+  "fixtures": [
     {
       "id": 1796490470774,
       "homeId": 2,
@@ -203,7 +204,7 @@
       "goals": 1
     }
   ],
-  "lastUpdate": "2026-12-05T17:19:06.315Z",
+  "lastUpdate": "2026-12-08T05:52:50.586Z",
   "_source": "data.json",
   "friendlyMatches": [
     {
