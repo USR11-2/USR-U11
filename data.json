@@ -204,7 +204,7 @@
       "goals": 1
     }
   ],
-  "lastUpdate": "2026-12-12T17:10:28.757Z",
+  "lastUpdate": "2026-12-12T18:04:09.640Z",
   "_source": "data.json",
   "friendlyMatches": [
     {
@@ -213,7 +213,30 @@
       "date": "2026-11-21",
       "homeGoals": 6,
       "awayGoals": 2,
-      "competition": "Amical"
+      "competition": "Amical",
+      "matchType": "Amical",
+      "scorers": [
+        {
+          "name": "Timeo",
+          "goals": 2
+        },
+        {
+          "name": "Nathan",
+          "goals": 1
+        },
+        {
+          "name": "Celestin",
+          "goals": 1
+        },
+        {
+          "name": "Elyo",
+          "goals": 1
+        },
+        {
+          "name": "Jules",
+          "goals": 1
+        }
+      ]
     },
     {
       "homeName": "US Raimbeaucourt 1966",
@@ -221,7 +244,30 @@
       "date": "2026-11-26",
       "homeGoals": 5,
       "awayGoals": 0,
-      "competition": "Amical"
+      "competition": "Amical",
+      "matchType": "Amical",
+      "scorers": [
+        {
+          "name": "Raphael",
+          "goals": 1
+        },
+        {
+          "name": "Jules",
+          "goals": 1
+        },
+        {
+          "name": "Elyo",
+          "goals": 1
+        },
+        {
+          "name": "Nathan",
+          "goals": 1
+        },
+        {
+          "name": "Autre",
+          "goals": 1
+        }
+      ]
     },
     {
       "homeName": "US Raimbeaucourt 1966",
@@ -229,7 +275,26 @@
       "date": "2026-12-12",
       "homeGoals": 4,
       "awayGoals": 0,
-      "competition": "Amical"
+      "competition": "Amical",
+      "matchType": "Amical",
+      "scorers": [
+        {
+          "name": "Celestin",
+          "goals": 1
+        },
+        {
+          "name": "Jules",
+          "goals": 1
+        },
+        {
+          "name": "Timeo",
+          "goals": 1
+        },
+        {
+          "name": "Nathan",
+          "goals": 1
+        }
+      ]
     },
     {
       "homeName": "US Phalempin",
@@ -237,7 +302,9 @@
       "date": "2026-12-19",
       "homeGoals": null,
       "awayGoals": null,
-      "competition": "Amical"
+      "competition": "Amical",
+      "matchType": "Amical",
+      "scorers": []
     },
     {
       "homeName": "US Raimbeaucourt 1966",
@@ -245,7 +312,9 @@
       "date": "2027-01-10",
       "homeGoals": null,
       "awayGoals": null,
-      "competition": "Amical"
+      "competition": "Amical",
+      "matchType": "Amical",
+      "scorers": []
     },
     {
       "homeName": "US Raimbeaucourt 1966",
@@ -253,7 +322,586 @@
       "date": "2027-01-16",
       "homeGoals": null,
       "awayGoals": null,
-      "competition": "Amical"
+      "competition": "Amical",
+      "matchType": "Amical",
+      "scorers": []
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "AG Thumeries",
+      "date": "2026-08-29",
+      "homeGoals": 11,
+      "awayGoals": 0,
+      "competition": "Amical",
+      "matchType": "Amical",
+      "scorers": [
+        {
+          "name": "Sacha",
+          "goals": 3
+        },
+        {
+          "name": "Nathan",
+          "goals": 2
+        },
+        {
+          "name": "Chahine",
+          "goals": 2
+        },
+        {
+          "name": "Marius",
+          "goals": 1
+        },
+        {
+          "name": "Raphael",
+          "goals": 1
+        },
+        {
+          "name": "Autre",
+          "goals": 1
+        },
+        {
+          "name": "Jules",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "Pont Flers",
+      "date": "2026-09-05",
+      "homeGoals": 1,
+      "awayGoals": 1,
+      "competition": "Amical",
+      "matchType": "Amical",
+      "scorers": [
+        {
+          "name": "Nathan",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "Cheminots de Douai",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-09-12",
+      "homeGoals": 0,
+      "awayGoals": 2,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Celestin",
+          "goals": 1
+        },
+        {
+          "name": "Raphael",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "Ferin",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-09-12",
+      "homeGoals": 3,
+      "awayGoals": 2,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Clement",
+          "goals": 1
+        },
+        {
+          "name": "Jules",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "Frais Marais",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-09-12",
+      "homeGoals": 0,
+      "awayGoals": 5,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Jules",
+          "goals": 2
+        },
+        {
+          "name": "Raphael",
+          "goals": 1
+        },
+        {
+          "name": "Celestin",
+          "goals": 1
+        },
+        {
+          "name": "Sacha",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "Roost Warendin",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-09-12",
+      "homeGoals": 0,
+      "awayGoals": 2,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Lucas",
+          "goals": 1
+        },
+        {
+          "name": "Jules",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "Arleux Fechain O. S",
+      "date": "2026-09-19",
+      "homeGoals": 5,
+      "awayGoals": 0,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Elyo",
+          "goals": 2
+        },
+        {
+          "name": "Nathan",
+          "goals": 2
+        },
+        {
+          "name": "Autre",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "Fenain Esp 2",
+      "date": "2026-09-19",
+      "homeGoals": 0,
+      "awayGoals": 1,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": []
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "Roost Warendin",
+      "date": "2026-09-19",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Chahine",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "Auby",
+      "date": "2026-09-26",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Marius",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "Douai Cheminots",
+      "date": "2026-09-26",
+      "homeGoals": 1,
+      "awayGoals": 1,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Chahine",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "Landas",
+      "date": "2026-09-26",
+      "homeGoals": 0,
+      "awayGoals": 1,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": []
+    },
+    {
+      "homeName": "EVIN",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-09-30",
+      "homeGoals": 2,
+      "awayGoals": 6,
+      "competition": "Amical",
+      "matchType": "Amical",
+      "scorers": [
+        {
+          "name": "Nathan",
+          "goals": 1
+        },
+        {
+          "name": "Timeo",
+          "goals": 2
+        },
+        {
+          "name": "Autre",
+          "goals": 1
+        },
+        {
+          "name": "Clement",
+          "goals": 1
+        },
+        {
+          "name": "Sacha",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "Coutiches",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-10-03",
+      "homeGoals": 1,
+      "awayGoals": 2,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Clement",
+          "goals": 1
+        },
+        {
+          "name": "Timeo",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "Lallaing 2",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-10-03",
+      "homeGoals": 0,
+      "awayGoals": 0,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": []
+    },
+    {
+      "homeName": "Marchiennes",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-10-03",
+      "homeGoals": 0,
+      "awayGoals": 6,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Nathan",
+          "goals": 3
+        },
+        {
+          "name": "Timeo",
+          "goals": 1
+        },
+        {
+          "name": "Elyo",
+          "goals": 1
+        },
+        {
+          "name": "Raphael",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "US Raimbeaucourt 1966 (équipe 2)",
+      "date": "2026-10-06",
+      "homeGoals": 12,
+      "awayGoals": 1,
+      "competition": "Amical",
+      "matchType": "Amical",
+      "scorers": [
+        {
+          "name": "Sacha",
+          "goals": 5
+        },
+        {
+          "name": "Elyo",
+          "goals": 2
+        },
+        {
+          "name": "Celestin",
+          "goals": 1
+        },
+        {
+          "name": "Livio",
+          "goals": 2
+        },
+        {
+          "name": "Jules",
+          "goals": 1
+        },
+        {
+          "name": "Marius",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "Frais Marais",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-10-10",
+      "homeGoals": 0,
+      "awayGoals": 1,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Marius",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "Lallaing 2",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-10-10",
+      "homeGoals": 0,
+      "awayGoals": 3,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Clement",
+          "goals": 1
+        },
+        {
+          "name": "Chahine",
+          "goals": 1
+        },
+        {
+          "name": "Jules",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "Montigny en Ost.",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-10-10",
+      "homeGoals": 2,
+      "awayGoals": 2,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Jules",
+          "goals": 1
+        },
+        {
+          "name": "Marius",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "Flines",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-10-17",
+      "homeGoals": 0,
+      "awayGoals": 4,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Lucas",
+          "goals": 1
+        },
+        {
+          "name": "Celestin",
+          "goals": 1
+        },
+        {
+          "name": "Sacha",
+          "goals": 2
+        }
+      ]
+    },
+    {
+      "homeName": "Lallaing 2",
+      "awayName": "US Raimbeaucourt 1966",
+      "date": "2026-10-17",
+      "homeGoals": 0,
+      "awayGoals": 11,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Marius",
+          "goals": 1
+        },
+        {
+          "name": "Clement",
+          "goals": 1
+        },
+        {
+          "name": "Jules",
+          "goals": 1
+        },
+        {
+          "name": "Sacha",
+          "goals": 2
+        },
+        {
+          "name": "Timeo",
+          "goals": 2
+        },
+        {
+          "name": "Nathan",
+          "goals": 3
+        },
+        {
+          "name": "Celestin",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "ANHIERS",
+      "date": "2026-10-29",
+      "homeGoals": 3,
+      "awayGoals": 6,
+      "competition": "Amical",
+      "matchType": "Amical",
+      "scorers": [
+        {
+          "name": "Timeo",
+          "goals": 1
+        },
+        {
+          "name": "Chahine",
+          "goals": 1
+        },
+        {
+          "name": "Nathan",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "AUBY",
+      "date": "2026-10-31",
+      "homeGoals": 3,
+      "awayGoals": 0,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Timeo",
+          "goals": 2
+        },
+        {
+          "name": "Chahine",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "COUTICHES",
+      "date": "2026-10-31",
+      "homeGoals": 3,
+      "awayGoals": 0,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Elyo",
+          "goals": 2
+        },
+        {
+          "name": "Chahine",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "FRAIS MARAIS",
+      "date": "2026-10-31",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Nathan",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "ROOST W",
+      "date": "2026-10-31",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "competition": "Quadrangulaire",
+      "matchType": "Quadrangulaire",
+      "scorers": [
+        {
+          "name": "Sacha",
+          "goals": 1
+        }
+      ]
+    },
+    {
+      "homeName": "US Raimbeaucourt 1966",
+      "awayName": "JS Haveluy",
+      "date": "2026-11-14",
+      "homeGoals": 2,
+      "awayGoals": 1,
+      "competition": "Amical",
+      "matchType": "Amical",
+      "scorers": [
+        {
+          "name": "Elyo",
+          "goals": 1
+        },
+        {
+          "name": "Nathan",
+          "goals": 1
+        }
+      ]
     }
   ]
 }
