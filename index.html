@@ -234,6 +234,14 @@
         font-size: 0.75rem;
         font-weight: 600;
     }
+    .badge-championnat {
+        background: var(--club-dark);
+        color: white;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
     .badge-amical {
         background: var(--club-green);
         color: white;
@@ -486,6 +494,23 @@
 
 <!-- Main Content -->
 <main class="container mx-auto px-4 py-8">
+    <!-- Prochain match (tous types confondus) -->
+    <section id="prochainMatch" class="mb-12">
+        <div class="card overflow-hidden gradient-green text-white">
+            <div class="p-6 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <p class="text-sm uppercase tracking-wide opacity-80 mb-1"><i class="fas fa-calendar-alt mr-2"></i>Prochain match</p>
+                    <h2 id="nextMatchTitle" class="text-2xl md:text-3xl font-bold">Aucun prochain match programmé</h2>
+                    <p id="nextMatchMeta" class="opacity-90 mt-1"></p>
+                </div>
+                <div class="text-right">
+                    <span id="nextMatchBadge"></span>
+                    <p id="nextMatchCountdown" class="font-bold text-xl mt-2"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     
     <!-- Classement -->
     <section id="classement" class="mb-12">
@@ -764,7 +789,7 @@
     <section id="calendrier" class="mb-12">
         <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
             <h2 class="text-2xl md:text-3xl font-bold text-gradient">
-                <i class="fas fa-calendar-alt mr-2"></i>Prochains Matchs
+                <i class="fas fa-calendar-alt mr-2"></i>Prochains Matchs de Championnat
             </h2>
             <button class="btn-primary admin-only" onclick="openFixtureModal()">
                 <i class="fas fa-plus mr-2"></i>Ajouter Match
@@ -1390,6 +1415,7 @@
     // ============================================
     function renderAll() {
         if (!Array.isArray(data.friendlyMatches)) data.friendlyMatches = [];
+        renderNextMatch();
         renderStandings();
         renderResults();
         renderFixtures();
@@ -1401,6 +1427,56 @@
     // --- MATCHS AMICAUX : noms libres, JAMAIS dans le classement ---
     // On ne touche pas à recalculateStandings() : il ne lit que data.matches (championnat).
     // data.friendlyMatches n'est lu que par renderFriendly(), donc zéro impact sur les points.
+    function nextMatchBadge(type) {
+        if (type === 'Quadrangulaire') return '<span class="badge-n">Quadrangulaire</span>';
+        if (type === 'Tournoi') return '<span class="badge-v">Tournoi</span>';
+        if (type === 'Amical') return '<span class="badge-amical">Amical</span>';
+        if (type === 'Championnat' || (type || '').includes('Championnat')) return '<span class="badge-championnat">Championnat</span>';
+        return '<span class="badge-v">' + (type || '') + '</span>';
+    }
+    function parseLocalDate(str) {
+        const p = (str || '').split('-').map(Number);
+        if (p.length !== 3 || !p[0]) return null;
+        return new Date(p[0], p[1] - 1, p[2]);
+    }
+    function renderNextMatch() {
+        const title = document.getElementById('nextMatchTitle');
+        const meta = document.getElementById('nextMatchMeta');
+        const badgeEl = document.getElementById('nextMatchBadge');
+        const countdown = document.getElementById('nextMatchCountdown');
+        if (!title) return;
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const candidates = [];
+        (data.fixtures || []).forEach(f => {
+            const d = parseLocalDate(f.date); if (!d || d < today) return;
+            const home = (data.teams || []).find(x => x.id === f.homeId);
+            const away = (data.teams || []).find(x => x.id === f.awayId);
+            const comp = f.competition || 'Championnat';
+            const type = comp.includes('Championnat') ? 'Championnat' : comp.includes('Amical') ? 'Amical' : comp.includes('Quadrangulaire') ? 'Quadrangulaire' : comp.includes('Tournoi') ? 'Tournoi' : comp;
+            candidates.push({ date: f.date, dateObj: d, type, homeName: home ? home.name : 'Inconnu', awayName: away ? away.name : 'Inconnu', competition: comp });
+        });
+        (data.friendlyMatches || []).forEach(m => {
+            const d = parseLocalDate(m.date); if (!d || d < today) return;
+            const played = m.homeGoals !== null && m.homeGoals !== undefined && m.homeGoals !== '' && m.awayGoals !== null && m.awayGoals !== undefined && m.awayGoals !== '';
+            if (played) return; // déjà joué, ce n'est plus le prochain
+            const type = m.matchType || m.competition || 'Amical';
+            candidates.push({ date: m.date, dateObj: d, type, homeName: m.homeName || '', awayName: m.awayName || '', competition: type });
+        });
+        candidates.sort((a, b) => a.dateObj - b.dateObj);
+        if (!candidates.length) {
+            title.textContent = 'Aucun prochain match programmé';
+            if (meta) meta.textContent = '';
+            if (badgeEl) badgeEl.innerHTML = '';
+            if (countdown) countdown.textContent = '';
+            return;
+        }
+        const next = candidates[0];
+        title.textContent = next.homeName + ' — ' + next.awayName;
+        const diffDays = Math.round((next.dateObj - today) / 86400000);
+        if (meta) meta.textContent = next.dateObj.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' • ' + next.competition;
+        if (badgeEl) badgeEl.innerHTML = nextMatchBadge(next.type);
+        if (countdown) countdown.textContent = diffDays === 0 ? "C'est aujourd'hui !" : diffDays === 1 ? 'Demain' : 'Dans ' + diffDays + ' jours';
+    }
     let friendlyFilterValue = 'Tous';
     function renderFriendly() {
         const tbody = document.getElementById('friendlyBody');
