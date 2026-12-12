@@ -194,17 +194,17 @@
       "id": 1796489947102
     },
     {
-      "id": 1796489984654,
-      "name": "Clément",
-      "goals": 2
-    },
-    {
       "id": 1796489991134,
       "name": "Celestin",
       "goals": 1
+    },
+    {
+      "id": 1797099048024,
+      "name": "Clement",
+      "goals": 2
     }
   ],
-  "lastUpdate": "2026-12-12T18:04:09.640Z",
+  "lastUpdate": "2026-12-12T18:11:07.288Z",
   "_source": "data.json",
   "friendlyMatches": [
     {
