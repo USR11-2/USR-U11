@@ -234,6 +234,14 @@
         font-size: 0.75rem;
         font-weight: 600;
     }
+    .badge-amical {
+        background: var(--club-green);
+        color: white;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
     .badge-d {
         background: #ef4444;
         color: white;
@@ -1413,7 +1421,7 @@
             const score = played ? `<b>${m.homeGoals} - ${m.awayGoals}</b>` : '<span class="text-gray-400">à venir</span>';
             const isClub = (m.homeName || '').includes('Raimbeaucourt') || (m.awayName || '').includes('Raimbeaucourt');
             const type = m.matchType || m.competition || 'Amical';
-            const badge = type === 'Quadrangulaire' ? '<span class="badge-n">Quadrangulaire</span>' : type === 'Tournoi' ? '<span class="badge-v">Tournoi</span>' : '<span class="bg-blue-500 text-white px-2 py-0.5 rounded text-xs font-semibold">Amical</span>';
+            const badge = type === 'Quadrangulaire' ? '<span class="badge-n">Quadrangulaire</span>' : type === 'Tournoi' ? '<span class="badge-v">Tournoi</span>' : '<span class="badge-amical">Amical</span>';
             return `<tr class="${isClub ? 'bg-green-50' : ''}"><td>${new Date(m.date).toLocaleDateString('fr-FR')}</td><td>${badge}</td><td class="font-semibold">${m.homeName || ''}</td><td class="text-center">${score}</td><td class="font-semibold">${m.awayName || ''}</td><td class="text-sm">${formatFriendlyScorers(m)}</td><td class="admin-only"><button class="btn-warning" onclick="editFriendly(${idx})" title="Modifier"><i class="fas fa-pen"></i></button> <button class="btn-danger" onclick="deleteFriendly(${idx})"><i class="fas fa-trash"></i></button></td></tr>`;
         }).join('');
         const dl = document.getElementById('friendlyTeams');
