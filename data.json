@@ -204,7 +204,7 @@
       "goals": 1
     }
   ],
-  "lastUpdate": "2026-12-08T05:52:50.586Z",
+  "lastUpdate": "2026-12-12T17:10:28.757Z",
   "_source": "data.json",
   "friendlyMatches": [
     {
@@ -225,10 +225,10 @@
     },
     {
       "homeName": "US Raimbeaucourt 1966",
-      "awayName": "Ol. Henin",
+      "awayName": "FC Roost Warendin",
       "date": "2026-12-12",
-      "homeGoals": null,
-      "awayGoals": null,
+      "homeGoals": 4,
+      "awayGoals": 0,
       "competition": "Amical"
     },
     {
@@ -241,7 +241,7 @@
     },
     {
       "homeName": "US Raimbeaucourt 1966",
-      "awayName": "Tournoi",
+      "awayName": "Tournoi à Noyelles les Vermelles",
       "date": "2027-01-10",
       "homeGoals": null,
       "awayGoals": null,
