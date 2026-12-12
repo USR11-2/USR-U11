@@ -664,6 +664,7 @@
                             <th>Score</th>
                             <th>Extérieur</th>
                             <th>Compétition</th>
+                            <th>Buteurs USR</th>
                             <th class="admin-only">Actions</th>
                         </tr>
                     </thead>
@@ -824,18 +825,18 @@
     <section id="amicaux" class="mb-12">
         <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
             <h2 class="text-2xl md:text-3xl font-bold text-gradient">
-                <i class="fas fa-handshake mr-2"></i>Matchs Amicaux
+                <i class="fas fa-handshake mr-2"></i>Matchs Amicaux, Quadrangulaires et Tournois
             </h2>
             <button class="btn-primary admin-only" onclick="openFriendlyModal()">
                 <i class="fas fa-plus mr-2"></i>Ajouter un match amical
             </button>
         </div>
-        <p class="text-gray-600 text-sm mb-3">Contre des équipes hors championnat. Ces matchs <b>ne changent pas le classement</b>, ils sont juste affichés ici.</p>
+        <p class="text-gray-600 text-sm mb-3">Contre des équipes hors championnat. Ces matchs <b>ne changent pas le classement</b>, ils sont juste affichés ici.</p><div class="flex gap-2 flex-wrap mb-3"><label class="text-sm font-medium self-center">Filtrer :</label><select id="friendlyFilter" onchange="renderFriendly()" class="!w-auto"><option value="Tous">Tous les types</option><option value="Amical">Amical</option><option value="Quadrangulaire">Quadrangulaire</option><option value="Tournoi">Tournoi</option></select><span id="friendlyCount" class="text-sm text-gray-600 self-center"></span></div>
         <div class="card overflow-hidden">
             <div class="table-wrapper">
                 <table>
-                    <thead><tr><th>Date</th><th>Domicile</th><th>Score</th><th>Extérieur</th><th class="admin-only">Actions</th></tr></thead>
-                    <tbody id="friendlyBody"><tr><td colspan="5" class="text-center text-gray-500 py-8">Aucun match amical enregistré</td></tr></tbody>
+                    <thead><tr><th>Date</th><th>Type</th><th>Domicile</th><th>Score</th><th>Extérieur</th><th>Buteurs USR</th><th class="admin-only">Actions</th></tr></thead>
+                    <tbody id="friendlyBody"><tr><td colspan="7" class="text-center text-gray-500 py-8">Aucun match amical enregistré</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -843,98 +844,22 @@
 
 <section id="buteurs" class="mb-12">
         <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
-            <h2 class="text-2xl md:text-3xl font-bold text-gradient">
-                <i class="fas fa-fire mr-2"></i>Meilleurs Buteurs
-            </h2>
-            <button class="btn-primary admin-only" onclick="openScorerModal()">
-                <i class="fas fa-plus mr-2"></i>Ajouter Buteur
-            </button>
+            <h2 class="text-2xl md:text-3xl font-bold text-gradient"><i class="fas fa-fire mr-2"></i>Meilleurs Buteurs</h2>
+            <button class="btn-primary admin-only" onclick="openScorerModal()"><i class="fas fa-plus mr-2"></i>Corriger un buteur (Championnat)</button>
         </div>
-        <div class="card overflow-hidden">
-            <div class="table-wrapper">
-                <table id="scorersTable">
-                    <thead>
-                        <tr>
-                            <th>Pos</th>
-                            <th>Joueur</th>
-                            <th>Buts</th>
-                            <th class="admin-only">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="scorersBody">
-            <tr>
-                <td class="font-bold">1</td>
-                <td class="font-semibold">JULES</td>
-                <td class="font-bold text-lg">2</td>
-                <td class="admin-only">
-                    <button class="btn-warning mr-2" onclick="editScorer(0)">
-                        <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="btn-danger" onclick="deleteScorer(0)">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </td>
-            </tr>
-        
-            <tr>
-                <td class="font-bold">2</td>
-                <td class="font-semibold">SACHA</td>
-                <td class="font-bold text-lg">2</td>
-                <td class="admin-only">
-                    <button class="btn-warning mr-2" onclick="editScorer(1)">
-                        <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="btn-danger" onclick="deleteScorer(1)">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </td>
-            </tr>
-        
-            <tr>
-                <td class="font-bold">3</td>
-                <td class="font-semibold">TIMEO</td>
-                <td class="font-bold text-lg">1</td>
-                <td class="admin-only">
-                    <button class="btn-warning mr-2" onclick="editScorer(2)">
-                        <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="btn-danger" onclick="deleteScorer(2)">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </td>
-            </tr>
-        
-            <tr>
-                <td class="font-bold">4</td>
-                <td class="font-semibold">NATHAN</td>
-                <td class="font-bold text-lg">1</td>
-                <td class="admin-only">
-                    <button class="btn-warning mr-2" onclick="editScorer(3)">
-                        <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="btn-danger" onclick="deleteScorer(3)">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </td>
-            </tr>
-        
-            <tr>
-                <td class="font-bold">5</td>
-                <td class="font-semibold">ELYO</td>
-                <td class="font-bold text-lg">1</td>
-                <td class="admin-only">
-                    <button class="btn-warning mr-2" onclick="editScorer(4)">
-                        <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="btn-danger" onclick="deleteScorer(4)">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </td>
-            </tr>
-        </tbody>
-                </table>
-            </div>
+        <p class="text-gray-600 text-sm mb-3">Tu saisis les buteurs <b>en même temps que le score</b> : sur un résultat de championnat, sur un match programmé quand tu valides son score, ou sur un match Amical / Quadrangulaire / Tournoi. Chaque classement se met à jour tout seul. Le <b>Général</b> additionne les 4. Le bouton « Corriger un buteur » ne sert plus qu'à corriger un ancien total.</p>
+        <div class="flex gap-2 flex-wrap mb-4">
+            <button class="btn-secondary scorer-tab-btn" data-tab="championnat" onclick="switchScorerTab('championnat')">Championnat</button>
+            <button class="btn-secondary scorer-tab-btn" data-tab="amical" onclick="switchScorerTab('amical')">Amical</button>
+            <button class="btn-secondary scorer-tab-btn" data-tab="quadrangulaire" onclick="switchScorerTab('quadrangulaire')">Quadrangulaire</button>
+            <button class="btn-secondary scorer-tab-btn" data-tab="tournoi" onclick="switchScorerTab('tournoi')">Tournoi</button>
+            <button class="btn-secondary scorer-tab-btn" data-tab="general" onclick="switchScorerTab('general')">Général</button>
         </div>
+        <div id="scorerTab-championnat" class="scorer-tab card overflow-hidden"><div class="table-wrapper"><table><thead><tr><th>Pos</th><th>Joueur</th><th>Buts</th><th class="admin-only">Actions</th></tr></thead><tbody id="scorersBody"></tbody></table></div></div>
+        <div id="scorerTab-amical" class="scorer-tab card overflow-hidden hidden"><div class="table-wrapper"><table><thead><tr><th>Pos</th><th>Joueur</th><th>Buts</th></tr></thead><tbody id="scorersAmicalBody"></tbody></table></div></div>
+        <div id="scorerTab-quadrangulaire" class="scorer-tab card overflow-hidden hidden"><div class="table-wrapper"><table><thead><tr><th>Pos</th><th>Joueur</th><th>Buts</th></tr></thead><tbody id="scorersQuadraBody"></tbody></table></div></div>
+        <div id="scorerTab-tournoi" class="scorer-tab card overflow-hidden hidden"><div class="table-wrapper"><table><thead><tr><th>Pos</th><th>Joueur</th><th>Buts</th></tr></thead><tbody id="scorersTournoiBody"></tbody></table></div></div>
+        <div id="scorerTab-general" class="scorer-tab card overflow-hidden hidden"><div class="table-wrapper"><table><thead><tr><th>Pos</th><th>Joueur</th><th>Buts</th></tr></thead><tbody id="scorersGeneralBody"></tbody></table></div></div>
     </section>
 
     <!-- Section Club -->
@@ -1063,7 +988,7 @@
  <div id="friendlyModal" class="modal"><div class="modal-content"><div class="p-6">
   <h3 id="friendlyModalTitle" class="text-2xl font-bold mb-4 text-gradient">Ajouter un match amical</h3>
   <div class="space-y-4">
-   <div><label class="block text-sm font-medium mb-2">Date</label><input type="date" id="friendlyDate"></div>
+   <div><label class="block text-sm font-medium mb-2">Date</label><input type="date" id="friendlyDate"></div><div><label class="block text-sm font-medium mb-2">Type de match</label><select id="friendlyType"><option value="Amical">Amical</option><option value="Quadrangulaire">Quadrangulaire</option><option value="Tournoi">Tournoi</option></select></div>
    <div><label class="block text-sm font-medium mb-2">Équipe à domicile (tape le nom à la main)</label><input type="text" id="friendlyHome" list="friendlyTeams" placeholder="Ex : US Raimbeaucourt 1966" value="US Raimbeaucourt 1966"></div>
    <div><label class="block text-sm font-medium mb-2">Équipe à l'extérieur (tape le nom à la main)</label><input type="text" id="friendlyAway" list="friendlyTeams" placeholder="Ex : FC Exemple"></div>
    <datalist id="friendlyTeams"><option value="US Raimbeaucourt 1966"></option></datalist>
@@ -1071,7 +996,7 @@
     <div><label class="block text-sm font-medium mb-2">Buts domicile (vide = match à venir)</label><input type="number" id="friendlyHomeGoals" min="0" placeholder="—"></div>
     <div><label class="block text-sm font-medium mb-2">Buts extérieur (vide = match à venir)</label><input type="number" id="friendlyAwayGoals" min="0" placeholder="—"></div>
    </div>
-   <p class="text-sm text-gray-600">Astuce : laisse les scores vides si le match n'est pas encore joué, il s'affichera en « à venir ».</p>
+   <div><label class="block text-sm font-medium mb-2">Buteurs USR (ex : Nathan 2, Sacha 1)</label><input type="text" id="friendlyScorers" placeholder="Nathan 2, Sacha 1"></div><p class="text-sm text-gray-600">Astuce : laisse les scores vides si le match n'est pas encore joué, il s'affichera en « à venir ».</p>
   </div>
   <div class="flex gap-3 mt-6"><button class="btn-secondary flex-1" onclick="closeModal('friendlyModal')">Annuler</button><button id="friendlyModalBtn" class="btn-primary flex-1" onclick="addFriendly()">Ajouter</button></div>
  </div></div></div>
@@ -1121,6 +1046,10 @@
                 <div>
                     <label class="block text-sm font-medium mb-2">Extérieur</label>
                     <select id="matchAway"><option value="1">US Raimbeaucourt 1966</option><option value="2">Vieux Condés</option><option value="3">Abscon</option><option value="4">Marquette en Ostrevant</option><option value="5">Lourches</option><option value="6">Villers Pol</option><option value="7">Neuvilly</option></select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Buteurs USR (ex : Nathan 2, Sacha 1)</label>
+                    <input type="text" id="matchScorers" placeholder="Nathan 2, Sacha 1 — vide si l'USR ne joue pas ou n'a pas marqué">
                 </div>
                 <div>
                     <label class="block text-sm font-medium mb-2">Compétition</label>
@@ -1301,6 +1230,48 @@
         lastUpdate: new Date("2026-11-15T18:00:00").toISOString()
     };
     
+    const IMPORTED_FRIENDLY = [{"homeName": "US Raimbeaucourt 1966", "awayName": "AG Thumeries", "date": "2026-08-29", "homeGoals": 11, "awayGoals": 0, "competition": "Amical", "matchType": "Amical", "scorers": [{"name": "Sacha", "goals": 3}, {"name": "Nathan", "goals": 2}, {"name": "Chahine", "goals": 2}, {"name": "Marius", "goals": 1}, {"name": "Raphael", "goals": 1}, {"name": "Autre", "goals": 1}, {"name": "Jules", "goals": 1}]}, {"homeName": "US Raimbeaucourt 1966", "awayName": "Pont Flers", "date": "2026-09-05", "homeGoals": 1, "awayGoals": 1, "competition": "Amical", "matchType": "Amical", "scorers": [{"name": "Nathan", "goals": 1}]}, {"homeName": "Cheminots de Douai", "awayName": "US Raimbeaucourt 1966", "date": "2026-09-12", "homeGoals": 0, "awayGoals": 2, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Celestin", "goals": 1}, {"name": "Raphael", "goals": 1}]}, {"homeName": "Ferin", "awayName": "US Raimbeaucourt 1966", "date": "2026-09-12", "homeGoals": 3, "awayGoals": 2, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Clement", "goals": 1}, {"name": "Jules", "goals": 1}]}, {"homeName": "Frais Marais", "awayName": "US Raimbeaucourt 1966", "date": "2026-09-12", "homeGoals": 0, "awayGoals": 5, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Jules", "goals": 2}, {"name": "Raphael", "goals": 1}, {"name": "Celestin", "goals": 1}, {"name": "Sacha", "goals": 1}]}, {"homeName": "Roost Warendin", "awayName": "US Raimbeaucourt 1966", "date": "2026-09-12", "homeGoals": 0, "awayGoals": 2, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Lucas", "goals": 1}, {"name": "Jules", "goals": 1}]}, {"homeName": "US Raimbeaucourt 1966", "awayName": "Arleux Fechain O. S", "date": "2026-09-19", "homeGoals": 5, "awayGoals": 0, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Elyo", "goals": 2}, {"name": "Nathan", "goals": 2}, {"name": "Autre", "goals": 1}]}, {"homeName": "US Raimbeaucourt 1966", "awayName": "Fenain Esp 2", "date": "2026-09-19", "homeGoals": 0, "awayGoals": 1, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": []}, {"homeName": "US Raimbeaucourt 1966", "awayName": "Roost Warendin", "date": "2026-09-19", "homeGoals": 1, "awayGoals": 0, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Chahine", "goals": 1}]}, {"homeName": "US Raimbeaucourt 1966", "awayName": "Auby", "date": "2026-09-26", "homeGoals": 1, "awayGoals": 0, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Marius", "goals": 1}]}, {"homeName": "US Raimbeaucourt 1966", "awayName": "Douai Cheminots", "date": "2026-09-26", "homeGoals": 1, "awayGoals": 1, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Chahine", "goals": 1}]}, {"homeName": "US Raimbeaucourt 1966", "awayName": "Landas", "date": "2026-09-26", "homeGoals": 0, "awayGoals": 1, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": []}, {"homeName": "EVIN", "awayName": "US Raimbeaucourt 1966", "date": "2026-09-30", "homeGoals": 2, "awayGoals": 6, "competition": "Amical", "matchType": "Amical", "scorers": [{"name": "Nathan", "goals": 1}, {"name": "Timeo", "goals": 2}, {"name": "Autre", "goals": 1}, {"name": "Clement", "goals": 1}, {"name": "Sacha", "goals": 1}]}, {"homeName": "Coutiches", "awayName": "US Raimbeaucourt 1966", "date": "2026-10-03", "homeGoals": 1, "awayGoals": 2, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Clement", "goals": 1}, {"name": "Timeo", "goals": 1}]}, {"homeName": "Lallaing 2", "awayName": "US Raimbeaucourt 1966", "date": "2026-10-03", "homeGoals": 0, "awayGoals": 0, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": []}, {"homeName": "Marchiennes", "awayName": "US Raimbeaucourt 1966", "date": "2026-10-03", "homeGoals": 0, "awayGoals": 6, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Nathan", "goals": 3}, {"name": "Timeo", "goals": 1}, {"name": "Elyo", "goals": 1}, {"name": "Raphael", "goals": 1}]}, {"homeName": "US Raimbeaucourt 1966", "awayName": "US Raimbeaucourt 1966 (équipe 2)", "date": "2026-10-06", "homeGoals": 12, "awayGoals": 1, "competition": "Amical", "matchType": "Amical", "scorers": [{"name": "Sacha", "goals": 5}, {"name": "Elyo", "goals": 2}, {"name": "Celestin", "goals": 1}, {"name": "Livio", "goals": 2}, {"name": "Jules", "goals": 1}, {"name": "Marius", "goals": 1}]}, {"homeName": "Frais Marais", "awayName": "US Raimbeaucourt 1966", "date": "2026-10-10", "homeGoals": 0, "awayGoals": 1, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Marius", "goals": 1}]}, {"homeName": "Lallaing 2", "awayName": "US Raimbeaucourt 1966", "date": "2026-10-10", "homeGoals": 0, "awayGoals": 3, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Clement", "goals": 1}, {"name": "Chahine", "goals": 1}, {"name": "Jules", "goals": 1}]}, {"homeName": "Montigny en Ost.", "awayName": "US Raimbeaucourt 1966", "date": "2026-10-10", "homeGoals": 2, "awayGoals": 2, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Jules", "goals": 1}, {"name": "Marius", "goals": 1}]}, {"homeName": "Flines", "awayName": "US Raimbeaucourt 1966", "date": "2026-10-17", "homeGoals": 0, "awayGoals": 4, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Lucas", "goals": 1}, {"name": "Celestin", "goals": 1}, {"name": "Sacha", "goals": 2}]}, {"homeName": "Lallaing 2", "awayName": "US Raimbeaucourt 1966", "date": "2026-10-17", "homeGoals": 0, "awayGoals": 11, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Marius", "goals": 1}, {"name": "Clement", "goals": 1}, {"name": "Jules", "goals": 1}, {"name": "Sacha", "goals": 2}, {"name": "Timeo", "goals": 2}, {"name": "Nathan", "goals": 3}, {"name": "Celestin", "goals": 1}]}, {"homeName": "US Raimbeaucourt 1966", "awayName": "ANHIERS", "date": "2026-10-29", "homeGoals": 3, "awayGoals": 6, "competition": "Amical", "matchType": "Amical", "scorers": [{"name": "Timeo", "goals": 1}, {"name": "Chahine", "goals": 1}, {"name": "Nathan", "goals": 1}]}, {"homeName": "US Raimbeaucourt 1966", "awayName": "AUBY", "date": "2026-10-31", "homeGoals": 3, "awayGoals": 0, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Timeo", "goals": 2}, {"name": "Chahine", "goals": 1}]}, {"homeName": "US Raimbeaucourt 1966", "awayName": "COUTICHES", "date": "2026-10-31", "homeGoals": 3, "awayGoals": 0, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Elyo", "goals": 2}, {"name": "Chahine", "goals": 1}]}, {"homeName": "US Raimbeaucourt 1966", "awayName": "FRAIS MARAIS", "date": "2026-10-31", "homeGoals": 1, "awayGoals": 0, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Nathan", "goals": 1}]}, {"homeName": "US Raimbeaucourt 1966", "awayName": "ROOST W", "date": "2026-10-31", "homeGoals": 1, "awayGoals": 0, "competition": "Quadrangulaire", "matchType": "Quadrangulaire", "scorers": [{"name": "Sacha", "goals": 1}]}];
+    function mergeImportedFriendly(){
+        if(!Array.isArray(data.friendlyMatches)) data.friendlyMatches=[];
+        const key=m=>(m.date||'')+'|'+(m.homeName||'').toLowerCase()+'|'+(m.awayName||'').toLowerCase();
+        const seen=new Set(data.friendlyMatches.map(key));
+        let added=0;
+        IMPORTED_FRIENDLY.forEach(m=>{ if(!seen.has(key(m))){ data.friendlyMatches.push(JSON.parse(JSON.stringify(m))); seen.add(key(m)); added++; } });
+        // Anciens matchs sans type / sans buteurs : on les range en Amical
+        data.friendlyMatches.forEach(m=>{ if(!m.matchType) m.matchType=m.competition||'Amical'; if(!Array.isArray(m.scorers)) m.scorers=[]; });
+        return added;
+    }
+    function friendlyScorersByType(type){ const tot={}; (data.friendlyMatches||[]).forEach(m=>{ if(m.matchType!==type) return; (m.scorers||[]).forEach(s=>{ const n=(s.name||'').trim(); if(!n) return; tot[n]=(tot[n]||0)+(Number(s.goals)||0); }); }); return Object.entries(tot).map(([name,goals])=>({name,goals})).sort((a,b)=>b.goals-a.goals||a.name.localeCompare(b.name)); }
+    function parseFriendlyScorers(text){ const out=[]; (text||'').split(',').forEach(part=>{ const p=part.trim(); if(!p) return; const mm=p.match(/^(.*?)\s+(\d+)\s*$/); if(mm) out.push({name:mm[1].trim(), goals:parseInt(mm[2])}); else out.push({name:p, goals:1}); }); return out; }
+    // --- BUTEURS CHAMPIONNAT : stockés sur chaque match + total tenu à jour ---
+    // data.scorers reste le total Championnat. On ne le recalcule JAMAIS en bloc au chargement
+    // (sinon on compterait 2 fois les totaux déjà saisis à la main). On ne fait que des +/- à chaque ajout / suppression / correction de match.
+    function usrGoalsForNames(homeName, awayName, hg, ag) {
+        const h = (homeName || '').includes('Raimbeaucourt'), a = (awayName || '').includes('Raimbeaucourt');
+        if (h && a) return hg; // USR contre USR : on compte les buteurs de l'équipe à domicile
+        if (h) return hg;
+        if (a) return ag;
+        return 0;
+    }
+    function applyChampionshipScorers(list, sign) {
+        if (!Array.isArray(data.scorers)) data.scorers = [];
+        (list || []).forEach(s => {
+            const name = (s.name || '').trim(); const goals = Number(s.goals) || 0; if (!name || !goals) return;
+            const ex = data.scorers.find(x => x.name.toLowerCase() === name.toLowerCase());
+            if (ex) { ex.goals = (Number(ex.goals) || 0) + sign * goals; }
+            else if (sign > 0) { data.scorers.push({ id: Date.now() + Math.floor(Math.random() * 100000), name, goals }); }
+        });
+        data.scorers = data.scorers.filter(s => (Number(s.goals) || 0) > 0);
+    }
+    function checkScorersSum(scorers, homeName, awayName, hg, ag) {
+        const expected = usrGoalsForNames(homeName, awayName, hg, ag);
+        const sum = (scorers || []).reduce((acc, s) => acc + (Number(s.goals) || 0), 0);
+        const usrPlays = (homeName || '').includes('Raimbeaucourt') || (awayName || '').includes('Raimbeaucourt');
+        if (!usrPlays && sum > 0) return 'Ce match ne concerne pas l\'USR : ne saisis pas de buteurs USR.';
+        if (usrPlays && sum !== expected) return 'La somme des buteurs (' + sum + ') doit être égale aux buts de l\'USR (' + expected + '). Vérifie : ex. Nathan 2, Sacha 1.';
+        return '';
+    }
+    function formatFriendlyScorers(m){ return (m.scorers||[]).map(s=>s.name+' ('+s.goals+')').join(', ') || '<span class=\'text-gray-400\'>—</span>'; }
     // ============================================
     // INITIALISATION
     // ============================================
@@ -1348,11 +1319,13 @@
                     // Brouillon plus récent que GitHub : on garde TES modifs, on n'écrase pas.
                     data = draft; data._source = 'Brouillon local non publié';
                     window.__dirty = true;
+                    mergeImportedFriendly();
                     console.log('✅ Brouillon local restauré (plus récent que GitHub)');
                     return data;
                 }
             }
             data = fetched;
+            mergeImportedFriendly();
             data._source = fetchedBase;
             console.log('✅ Données chargées depuis', fetchedBase, 'lastUpdate =', data.lastUpdate);
             return data;
@@ -1360,6 +1333,7 @@
         // Si VRAIMENT aucune adresse ne marche, on affiche les donnees de secours
         // MAIS on le dit clairement, on ne fait plus semblant que tout va bien.
         data = JSON.parse(JSON.stringify(defaultData));
+        mergeImportedFriendly();
         data._source = 'SECOURS (data.json introuvable)';
         console.error('❌ data.json introuvable sur toutes les adresses. Verifie que data.json est a la racine du repo, a cote de index.html, sur la branche main.');
         return data;
@@ -1419,32 +1393,37 @@
     // --- MATCHS AMICAUX : noms libres, JAMAIS dans le classement ---
     // On ne touche pas à recalculateStandings() : il ne lit que data.matches (championnat).
     // data.friendlyMatches n'est lu que par renderFriendly(), donc zéro impact sur les points.
+    let friendlyFilterValue = 'Tous';
     function renderFriendly() {
         const tbody = document.getElementById('friendlyBody');
         if (!tbody) return;
         if (!Array.isArray(data.friendlyMatches)) data.friendlyMatches = [];
-        if (data.friendlyMatches.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="5" class="text-center text-gray-500 py-8">Aucun match amical enregistré</td></tr>';
+        const sel = document.getElementById('friendlyFilter');
+        if (sel) friendlyFilterValue = sel.value;
+        const filtered = data.friendlyMatches.map((m, idx) => ({ m, idx })).filter(({ m }) => friendlyFilterValue === 'Tous' || (m.matchType || m.competition || 'Amical') === friendlyFilterValue);
+        const countEl = document.getElementById('friendlyCount');
+        if (countEl) countEl.textContent = filtered.length + ' match(s) affiché(s) sur ' + data.friendlyMatches.length;
+        if (filtered.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center text-gray-500 py-8">Aucun match amical enregistré</td></tr>';
             return;
         }
-        const withIdx = data.friendlyMatches.map((m, idx) => ({ m, idx }));
-        withIdx.sort((a, b) => new Date(a.m.date) - new Date(b.m.date));
-        tbody.innerHTML = withIdx.map(({ m, idx }) => {
+        filtered.sort((a, b) => new Date(a.m.date) - new Date(b.m.date));
+        tbody.innerHTML = filtered.map(({ m, idx }) => {
             const played = m.homeGoals !== null && m.homeGoals !== undefined && m.homeGoals !== '' && m.awayGoals !== null && m.awayGoals !== undefined && m.awayGoals !== '';
             const score = played ? `<b>${m.homeGoals} - ${m.awayGoals}</b>` : '<span class="text-gray-400">à venir</span>';
             const isClub = (m.homeName || '').includes('Raimbeaucourt') || (m.awayName || '').includes('Raimbeaucourt');
-            return `<tr class="${isClub ? 'bg-green-50' : ''}"><td>${new Date(m.date).toLocaleDateString('fr-FR')}</td><td class="font-semibold">${m.homeName || ''}</td><td class="text-center">${score}</td><td class="font-semibold">${m.awayName || ''}</td><td class="admin-only"><button class="btn-warning" onclick="editFriendly(${idx})" title="Modifier"><i class="fas fa-pen"></i></button> <button class="btn-danger" onclick="deleteFriendly(${idx})"><i class="fas fa-trash"></i></button></td></tr>`;
+            const type = m.matchType || m.competition || 'Amical';
+            const badge = type === 'Quadrangulaire' ? '<span class="badge-n">Quadrangulaire</span>' : type === 'Tournoi' ? '<span class="badge-v">Tournoi</span>' : '<span class="bg-blue-500 text-white px-2 py-0.5 rounded text-xs font-semibold">Amical</span>';
+            return `<tr class="${isClub ? 'bg-green-50' : ''}"><td>${new Date(m.date).toLocaleDateString('fr-FR')}</td><td>${badge}</td><td class="font-semibold">${m.homeName || ''}</td><td class="text-center">${score}</td><td class="font-semibold">${m.awayName || ''}</td><td class="text-sm">${formatFriendlyScorers(m)}</td><td class="admin-only"><button class="btn-warning" onclick="editFriendly(${idx})" title="Modifier"><i class="fas fa-pen"></i></button> <button class="btn-danger" onclick="deleteFriendly(${idx})"><i class="fas fa-trash"></i></button></td></tr>`;
         }).join('');
-        // Proposer les noms déjà utilisés dans le datalist
         const dl = document.getElementById('friendlyTeams');
         if (dl) {
             const names = new Set(['US Raimbeaucourt 1966']);
             data.friendlyMatches.forEach(x => { if (x.homeName) names.add(x.homeName); if (x.awayName) names.add(x.awayName); });
-            (data.teams || []).forEach(t => names.add(t.name));
+            (data.teams || []).forEach(tt => names.add(tt.name));
             dl.innerHTML = [...names].map(n => `<option value="${n.replace(/"/g, '&quot;')}"></option>`).join('');
         }
     }
-    let editingFriendlyIdx = -1;
     function openFriendlyModal() {
         editingFriendlyIdx = -1;
         document.getElementById('friendlyModalTitle').textContent = 'Ajouter un match amical';
@@ -1453,6 +1432,8 @@
         document.getElementById('friendlyAway').value = '';
         document.getElementById('friendlyHomeGoals').value = '';
         document.getElementById('friendlyAwayGoals').value = '';
+        const ft = document.getElementById('friendlyType'); if (ft) ft.value = 'Amical';
+        const fs = document.getElementById('friendlyScorers'); if (fs) fs.value = '';
         const d = document.getElementById('friendlyDate'); if (d) d.value = new Date().toISOString().slice(0, 10);
         document.getElementById('friendlyModal').classList.add('active');
     }
@@ -1466,6 +1447,8 @@
         document.getElementById('friendlyAway').value = m.awayName || '';
         document.getElementById('friendlyDate').value = m.date || '';
         document.getElementById('friendlyHomeGoals').value = (m.homeGoals === null || m.homeGoals === undefined) ? '' : m.homeGoals;
+        const ft2 = document.getElementById('friendlyType'); if (ft2) ft2.value = m.matchType || m.competition || 'Amical';
+        const fs2 = document.getElementById('friendlyScorers'); if (fs2) fs2.value = (m.scorers || []).map(s => s.name + ' ' + s.goals).join(', ');
         document.getElementById('friendlyAwayGoals').value = (m.awayGoals === null || m.awayGoals === undefined) ? '' : m.awayGoals;
         document.getElementById('friendlyModal').classList.add('active');
     }
@@ -1473,14 +1456,17 @@
         const homeName = (document.getElementById('friendlyHome').value || '').trim();
         const awayName = (document.getElementById('friendlyAway').value || '').trim();
         const date = document.getElementById('friendlyDate').value;
+        const matchType = (document.getElementById('friendlyType') && document.getElementById('friendlyType').value) || 'Amical';
+        const scorers = parseFriendlyScorers(document.getElementById('friendlyScorers') ? document.getElementById('friendlyScorers').value : '');
         const hg = document.getElementById('friendlyHomeGoals').value;
         const ag = document.getElementById('friendlyAwayGoals').value;
         if (!homeName || !awayName) { showToast('Remplis les 2 noms d\'équipes', 'error'); return; }
         if (!date) { showToast('Choisis une date', 'error'); return; }
         if (homeName.toLowerCase() === awayName.toLowerCase()) { showToast('Une équipe ne peut pas jouer contre elle-même', 'error'); return; }
         if ((hg === '' && ag !== '') || (hg !== '' && ag === '')) { showToast('Remplis les 2 scores, ou laisse les 2 vides si le match n\'est pas joué', 'error'); return; }
+        if (hg !== '' && ag !== '') { const errF = checkScorersSum(scorers, homeName, awayName, parseInt(hg), parseInt(ag)); if (errF) { showToast(errF, 'error'); return; } }
         if (!Array.isArray(data.friendlyMatches)) data.friendlyMatches = [];
-        const entry = { homeName, awayName, date, homeGoals: hg === '' ? null : parseInt(hg), awayGoals: ag === '' ? null : parseInt(ag), competition: 'Amical' };
+        const entry = { homeName, awayName, date, homeGoals: hg === '' ? null : parseInt(hg), awayGoals: ag === '' ? null : parseInt(ag), competition: matchType, matchType: matchType, scorers: scorers };
         if (editingFriendlyIdx >= 0 && data.friendlyMatches[editingFriendlyIdx]) { data.friendlyMatches[editingFriendlyIdx] = entry; } else { data.friendlyMatches.push(entry); }
         editingFriendlyIdx = -1;
         saveData(); renderAll(); closeModal('friendlyModal');
@@ -1531,7 +1517,7 @@
     function renderResults() {
         const tbody = document.getElementById('resultsBody');
         if (data.matches.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6" class="text-center text-gray-500 py-8">Aucun résultat enregistré</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center text-gray-500 py-8">Aucun résultat enregistré</td></tr>';
             return;
         }
         
@@ -1554,7 +1540,9 @@
                     <td class="font-bold text-center">${match.homeGoals} - ${match.awayGoals} ${badge}</td>
                     <td class="${awayTeam?.name.includes('Raimbeaucourt') ? 'font-semibold' : ''}">${awayTeam?.name || 'Inconnu'}</td>
                     <td>${match.competition}</td>
+                    <td class="text-sm">${formatFriendlyScorers(match)}</td>
                     <td class="admin-only">
+                        <button class="btn-warning mr-2" onclick="editMatchScorers(${idx})" title="Modifier les buteurs"><i class="fas fa-pen"></i></button>
                         <button class="btn-danger" onclick="deleteMatch(${idx})">
                             <i class="fas fa-trash"></i>
                         </button>
@@ -1597,34 +1585,43 @@
         }).join('');
     }
     
-    function renderScorers() {
-        const tbody = document.getElementById('scorersBody');
-        if (data.scorers.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="4" class="text-center text-gray-500 py-8">Aucun buteur enregistré</td></tr>';
-            return;
-        }
-        
-        // Donne un id stable aux anciens buteurs qui n'en ont pas (données déjà sur GitHub)
-        data.scorers.forEach((s, i) => { if (s.id == null) s.id = Date.now() + i; s.goals = Number(s.goals) || 0; });
-        const sorted = [...data.scorers].sort((a, b) => b.goals - a.goals);
-        
-        tbody.innerHTML = sorted.map((scorer, idx) => `
-            <tr>
-                <td class="font-bold">${idx + 1}</td>
-                <td class="font-semibold">${scorer.name}</td>
-                <td class="font-bold text-lg">${scorer.goals}</td>
-                <td class="admin-only">
-                    <button class="btn-warning mr-2" onclick="editScorer(${scorer.id})">
-                        <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="btn-danger" onclick="deleteScorer(${scorer.id})">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </td>
-            </tr>
-        `).join('');
+    let currentScorerTab = 'championnat';
+    function switchScorerTab(tab) {
+        currentScorerTab = tab;
+        document.querySelectorAll('.scorer-tab').forEach(el => el.classList.add('hidden'));
+        const el = document.getElementById('scorerTab-' + tab); if (el) el.classList.remove('hidden');
+        document.querySelectorAll('.scorer-tab-btn').forEach(b => { b.style.opacity = (b.dataset.tab === tab) ? '1' : '0.6'; });
+        renderScorers();
     }
-    
+    function renderScorerRows(tbodyId, list, withActions) {
+        const tbody = document.getElementById(tbodyId); if (!tbody) return;
+        if (!list || list.length === 0) { tbody.innerHTML = '<tr><td colspan="' + (withActions ? 4 : 3) + '" class="text-center text-gray-500 py-8">Aucun buteur enregistré</td></tr>'; return; }
+        tbody.innerHTML = list.map((scorer, idx) => {
+            const actions = withActions ? `<td class="admin-only"><button class="btn-warning mr-2" onclick="editScorer(${scorer.id})"><i class="fas fa-edit"></i></button><button class="btn-danger" onclick="deleteScorer(${scorer.id})"><i class="fas fa-trash"></i></button></td>` : '';
+            return `<tr><td class="font-bold">${idx + 1}</td><td class="font-semibold">${scorer.name}</td><td class="font-bold text-lg">${scorer.goals}</td>${actions}</tr>`;
+        }).join('');
+    }
+    function renderScorers() {
+        if (!Array.isArray(data.scorers)) data.scorers = [];
+        data.scorers.forEach((s, i) => { if (s.id == null) s.id = Date.now() + i; s.goals = Number(s.goals) || 0; });
+        const championnat = [...data.scorers].sort((a, b) => b.goals - a.goals);
+        renderScorerRows('scorersBody', championnat, true);
+        const amical = friendlyScorersByType('Amical');
+        const quadra = friendlyScorersByType('Quadrangulaire');
+        const tournoi = friendlyScorersByType('Tournoi');
+        renderScorerRows('scorersAmicalBody', amical, false);
+        renderScorerRows('scorersQuadraBody', quadra, false);
+        renderScorerRows('scorersTournoiBody', tournoi, false);
+        const total = {};
+        championnat.forEach(s => { total[s.name] = (total[s.name] || 0) + s.goals; });
+        [amical, quadra, tournoi].forEach(list => list.forEach(s => { total[s.name] = (total[s.name] || 0) + s.goals; }));
+        const general = Object.entries(total).map(([name, goals]) => ({ name, goals })).sort((a, b) => b.goals - a.goals || a.name.localeCompare(b.name));
+        renderScorerRows('scorersGeneralBody', general, false);
+        // Garder l'onglet choisi visible apres chaque renderAll
+        document.querySelectorAll('.scorer-tab').forEach(el => el.classList.add('hidden'));
+        const el = document.getElementById('scorerTab-' + currentScorerTab); if (el) el.classList.remove('hidden');
+        document.querySelectorAll('.scorer-tab-btn').forEach(b => { b.style.opacity = (b.dataset.tab === currentScorerTab) ? '1' : '0.6'; });
+    }
     function getSortedStandings() {
         return [...data.teams].sort((a, b) => {
             if (b.points !== a.points) return b.points - a.points;
@@ -1664,6 +1661,7 @@
         document.getElementById('matchDate').value = new Date().toISOString().split('T')[0];
         document.getElementById('matchHomeGoals').value = 0;
         document.getElementById('matchAwayGoals').value = 0;
+        const ms = document.getElementById('matchScorers'); if (ms) ms.value = '';
         document.getElementById('matchModal').classList.add('active');
     }
     
@@ -1742,7 +1740,12 @@
             return;
         }
         
-        data.matches.push({ homeId, awayId, homeGoals, awayGoals, date, competition });
+        const homeTeam0 = data.teams.find(x => x.id === homeId), awayTeam0 = data.teams.find(x => x.id === awayId);
+        const scorers0 = parseFriendlyScorers(document.getElementById('matchScorers') ? document.getElementById('matchScorers').value : '');
+        const err0 = checkScorersSum(scorers0, homeTeam0 ? homeTeam0.name : '', awayTeam0 ? awayTeam0.name : '', homeGoals, awayGoals);
+        if (err0) { showToast(err0, 'error'); return; }
+        data.matches.push({ homeId, awayId, homeGoals, awayGoals, date, competition, scorers: scorers0 });
+        applyChampionshipScorers(scorers0, +1);
         recalculateStandings();
         saveData();
         renderAll();
@@ -1752,6 +1755,7 @@
     
     function deleteMatch(idx) {
         if (!confirm('Supprimer ce match ?')) return;
+        applyChampionshipScorers(data.matches[idx] ? (data.matches[idx].scorers || []) : [], -1);
         data.matches.splice(idx, 1);
         recalculateStandings();
         saveData();
@@ -1759,6 +1763,22 @@
         showToast('Match supprimé', 'success');
     }
     
+    // Corriger / ajouter les buteurs d'un résultat de championnat déjà enregistré
+    function editMatchScorers(idx) {
+        const match = data.matches[idx]; if (!match) return;
+        const homeTeam = data.teams.find(x => x.id === match.homeId), awayTeam = data.teams.find(x => x.id === match.awayId);
+        const current = (match.scorers || []).map(s => s.name + ' ' + s.goals).join(', ');
+        const input = prompt('Buteurs USR pour ' + (homeTeam ? homeTeam.name : '') + ' ' + match.homeGoals + ' - ' + match.awayGoals + ' ' + (awayTeam ? awayTeam.name : '') + ' (ex : Nathan 2, Sacha 1) :', current);
+        if (input === null) return;
+        const next = parseFriendlyScorers(input);
+        const err = checkScorersSum(next, homeTeam ? homeTeam.name : '', awayTeam ? awayTeam.name : '', match.homeGoals, match.awayGoals);
+        if (err) { showToast(err, 'error'); return; }
+        applyChampionshipScorers(match.scorers || [], -1);
+        match.scorers = next;
+        applyChampionshipScorers(next, +1);
+        saveData(); renderAll();
+        showToast('Buteurs mis à jour, classement des buteurs recalculé', 'success');
+    }
     function addFixture() {
         const homeId = parseInt(document.getElementById('fixtureHome').value);
         const awayId = parseInt(document.getElementById('fixtureAway').value);
@@ -1800,10 +1820,21 @@
         if (awayGoals === null || awayGoals === '') return;
         const hg = parseInt(homeGoals), ag = parseInt(awayGoals);
         if (!Number.isFinite(hg) || !Number.isFinite(ag) || hg < 0 || ag < 0) { showToast('Score invalide', 'error'); return; }
+        const usrPlays = (homeTeam && homeTeam.name.includes('Raimbeaucourt')) || (awayTeam && awayTeam.name.includes('Raimbeaucourt'));
+        let scorersF = [];
+        if (usrPlays) {
+            const expectedF = usrGoalsForNames(homeTeam ? homeTeam.name : '', awayTeam ? awayTeam.name : '', hg, ag);
+            const inputF = prompt('Buteurs USR (ex : Nathan 2, Sacha 1)\nTotal attendu : ' + expectedF + ' but(s). Laisse vide si l\'USR n\'a pas marqué :', '');
+            if (inputF === null) return;
+            scorersF = parseFriendlyScorers(inputF);
+            const errF = checkScorersSum(scorersF, homeTeam ? homeTeam.name : '', awayTeam ? awayTeam.name : '', hg, ag);
+            if (errF) { showToast(errF, 'error'); return; }
+        }
         if (!confirm(`Valider ${homeTeam ? homeTeam.name : ''} ${hg} - ${ag} ${awayTeam ? awayTeam.name : ''} ?\nLe match passera dans Résultats et le classement sera recalculé.`)) return;
         // 1) On retire des Prochains matchs, 2) on ajoute aux Résultats, 3) on recalcule
         data.fixtures.splice(i, 1);
-        data.matches.push({ homeId: fixture.homeId, awayId: fixture.awayId, homeGoals: hg, awayGoals: ag, date: fixture.date, competition: fixture.competition });
+        data.matches.push({ homeId: fixture.homeId, awayId: fixture.awayId, homeGoals: hg, awayGoals: ag, date: fixture.date, competition: fixture.competition, scorers: scorersF });
+        applyChampionshipScorers(scorersF, +1);
         recalculateStandings();
         saveData();
         renderAll();
@@ -2024,6 +2055,7 @@
     function resetData() {
         if (!confirm('Réinitialiser toutes les données ? Cette action est irréversible.')) return;
         data = JSON.parse(JSON.stringify(defaultData));
+        mergeImportedFriendly();
         saveData();
         renderAll();
         showToast('Données réinitialisées', 'success');
