@@ -204,7 +204,7 @@
       "goals": 2
     }
   ],
-  "lastUpdate": "2026-12-12T18:11:07.288Z",
+  "lastUpdate": "2026-12-19T12:47:56.716Z",
   "_source": "data.json",
   "friendlyMatches": [
     {
@@ -300,11 +300,24 @@
       "homeName": "US Phalempin",
       "awayName": "US Raimbeaucourt 1966",
       "date": "2026-12-19",
-      "homeGoals": null,
-      "awayGoals": null,
+      "homeGoals": 2,
+      "awayGoals": 3,
       "competition": "Amical",
       "matchType": "Amical",
-      "scorers": []
+      "scorers": [
+        {
+          "name": "Celestin",
+          "goals": 1
+        },
+        {
+          "name": "Timeo",
+          "goals": 1
+        },
+        {
+          "name": "Jules",
+          "goals": 1
+        }
+      ]
     },
     {
       "homeName": "US Raimbeaucourt 1966",
